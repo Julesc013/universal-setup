@@ -22,7 +22,7 @@ class DevelopmentLayoutTests(unittest.TestCase):
     def setUp(self) -> None:
         # These fixtures select their own isolated development roots; the
         # parent runner's task binding belongs to the real campaign checkout.
-        environment = mock.patch.dict(os.environ, {"FACMAN_TASK_ROOT": ""})
+        environment = mock.patch.dict(os.environ, {"USK_TASK_ROOT": ""})
         environment.start()
         self.addCleanup(environment.stop)
 
@@ -54,7 +54,7 @@ class DevelopmentLayoutTests(unittest.TestCase):
         source = base / "source"
         source.mkdir()
         args = workspace_hygiene.parser().parse_args(["run", "--disk-bytes", str(disk), "--ram-bytes", "134217728", "--", sys.executable, "-c", child])
-        with (mock.patch.dict(os.environ, {"FACMAN_DEV_ROOT": str(base / "development"), "FACMAN_TASK_ROOT": ""}),
+        with (mock.patch.dict(os.environ, {"USK_DEV_ROOT": str(base / "development"), "USK_TASK_ROOT": ""}),
               mock.patch.object(workspace_hygiene, "ROOT", source), mock.patch.object(workspace_hygiene, "CONTROL_ROOT", source),
               mock.patch.object(development_layout, "current_task_id", return_value="fixture"),
               mock.patch.object(workspace_hygiene, "memory_headroom", return_value=(100 * workspace_hygiene.GIB, 100 * workspace_hygiene.GIB)),
@@ -68,7 +68,7 @@ class DevelopmentLayoutTests(unittest.TestCase):
             base = Path(temporary)
             outside = base / "outside"
             outside.mkdir()
-            with mock.patch.dict(os.environ, {"FACMAN_DEV_ROOT": str(base / "development"), "FACMAN_TASK_ROOT": ""}):
+            with mock.patch.dict(os.environ, {"USK_DEV_ROOT": str(base / "development"), "USK_TASK_ROOT": ""}):
                 link = development_layout.task_root(base / "source", "fixture")
                 link.parent.mkdir(parents=True)
                 try:
@@ -77,8 +77,8 @@ class DevelopmentLayoutTests(unittest.TestCase):
                     if os.name != "nt":
                         self.skipTest("directory links unavailable")
                     subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
-                        "New-Item -ItemType Junction -Path $env:FACMAN_TEST_LINK -Target $env:FACMAN_TEST_TARGET | Out-Null"],
-                        env={**os.environ, "FACMAN_TEST_LINK": str(link), "FACMAN_TEST_TARGET": str(outside)}, check=True, capture_output=True)
+                        "New-Item -ItemType Junction -Path $env:USK_TEST_LINK -Target $env:USK_TEST_TARGET | Out-Null"],
+                        env={**os.environ, "USK_TEST_LINK": str(link), "USK_TEST_TARGET": str(outside)}, check=True, capture_output=True)
                 with self.assertRaisesRegex(ValueError, "crosses a link"):
                     development_layout.ensure_task_root(development_layout.default_task_root(base / "source", "fixture"), base / "source", "fixture")
                 self.assertEqual(list(outside.iterdir()), [])
@@ -217,8 +217,8 @@ class DevelopmentLayoutTests(unittest.TestCase):
                 self.assertEqual(json.loads(output.getvalue())["stop_reason"], "disk_estimate_exceeded")
 
     def test_output_creation_requires_explicit_root(self) -> None:
-        with mock.patch.dict(os.environ, {"FACMAN_DEV_ROOT": ""}):
-            with self.assertRaisesRegex(ValueError, "FACMAN_DEV_ROOT is required"):
+        with mock.patch.dict(os.environ, {"USK_DEV_ROOT": ""}):
+            with self.assertRaisesRegex(ValueError, "USK_DEV_ROOT is required"):
                 development_layout.ensure_worktree_store(Path.cwd())
 
     def test_root_link_is_not_walked_or_removed(self) -> None:
@@ -234,14 +234,14 @@ class DevelopmentLayoutTests(unittest.TestCase):
                 if os.name != "nt":
                     self.skipTest(f"symlink facility unavailable: {exc}")
                 junction = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
-                    "New-Item -ItemType Junction -Path $env:FACMAN_TEST_LINK -Target $env:FACMAN_TEST_TARGET | Out-Null"],
-                    env={**os.environ, "FACMAN_TEST_LINK": str(link), "FACMAN_TEST_TARGET": str(target)}, capture_output=True)
+                    "New-Item -ItemType Junction -Path $env:USK_TEST_LINK -Target $env:USK_TEST_TARGET | Out-Null"],
+                    env={**os.environ, "USK_TEST_LINK": str(link), "USK_TEST_TARGET": str(target)}, capture_output=True)
                 if junction.returncode:
                     self.skipTest("neither symlink nor junction creation is available")
             self.assertEqual(workspace_hygiene.directory_inventory(link), (0, 0, [link]))
             with self.assertRaisesRegex(ValueError, "refusing recursive removal"):
                 workspace_hygiene.remove_tree(link)
-            with mock.patch.dict(os.environ, {"FACMAN_DEV_ROOT": str(link)}):
+            with mock.patch.dict(os.environ, {"USK_DEV_ROOT": str(link)}):
                 with self.assertRaisesRegex(ValueError, "crosses a link"):
                     development_layout.ensure_worktree_store(base / "source")
             self.assertTrue((target / "preserve").is_file())
@@ -351,10 +351,10 @@ class DevelopmentLayoutTests(unittest.TestCase):
             source = base / "source"
             source.mkdir()
             storage = {"logical_bytes": 0, "complete": True, "roots": []}
-            child = "import os,pathlib,json,subprocess,sys; server=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); p=pathlib.Path(os.environ['TEMP']); (p/'fixture').write_text('reproducible'); print('x'*300000); print(json.dumps({'tmp':str(p),'task':os.environ['FACMAN_TASK_ROOT'],'server_pid':server.pid}))"
+            child = "import os,pathlib,json,subprocess,sys; server=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); p=pathlib.Path(os.environ['TEMP']); (p/'fixture').write_text('reproducible'); print('x'*300000); print(json.dumps({'tmp':str(p),'task':os.environ['USK_TASK_ROOT'],'server_pid':server.pid}))"
             args = workspace_hygiene.parser().parse_args(["run", "--disk-bytes", "10485760", "--ram-bytes", "134217728", "--", sys.executable, "-c", child])
             output = io.StringIO()
-            with (mock.patch.dict(os.environ, {"FACMAN_DEV_ROOT": str(base / "development"), "FACMAN_TASK_ROOT": ""}),
+            with (mock.patch.dict(os.environ, {"USK_DEV_ROOT": str(base / "development"), "USK_TASK_ROOT": ""}),
                   mock.patch.object(workspace_hygiene, "ROOT", source), mock.patch.object(workspace_hygiene, "CONTROL_ROOT", source),
                   mock.patch.object(development_layout, "current_task_id", return_value="fixture"),
                   mock.patch.object(workspace_hygiene, "storage_inventory", return_value=storage),
@@ -447,12 +447,28 @@ class DevelopmentLayoutTests(unittest.TestCase):
                 development_layout.repository_key(repository),
             )
 
+    def test_shared_base_does_not_adopt_foreign_workspaces(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            source = base / "source"
+            source.mkdir()
+            store = base / "development"
+            foreign = store / "repositories" / development_layout.repository_key(source) / "tasks" / "trial"
+            foreign.mkdir(parents=True)
+            marker = foreign / ".other-development-root.v1.json"
+            marker.write_text("foreign")
+            with mock.patch.dict(os.environ, {"USK_DEV_ROOT": str(store), "USK_TASK_ROOT": ""}):
+                task = development_layout.default_task_root(source, "trial")
+                self.assertFalse(task.is_relative_to(store / "repositories"))
+                self.assertEqual(list(foreign.iterdir()), [marker])
+                self.assertEqual(marker.read_text(), "foreign")
+
     def test_task_root_is_external_and_branch_scoped(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary) / "source"
             source.mkdir()
             external = Path(temporary) / "development"
-            with mock.patch.dict("os.environ", {"FACMAN_DEV_ROOT": str(external)}, clear=False):
+            with mock.patch.dict("os.environ", {"USK_DEV_ROOT": str(external)}, clear=False):
                 first = development_layout.task_root(source, "task/alpha")
                 second = development_layout.task_root(source, "task/beta")
             self.assertNotEqual(first, second)
@@ -465,7 +481,7 @@ class DevelopmentLayoutTests(unittest.TestCase):
             configured = Path(temporary) / "explicit-task"
             source.mkdir()
             with mock.patch.dict(
-                "os.environ", {"FACMAN_TASK_ROOT": str(configured), "FACMAN_DEV_ROOT": str(Path(temporary) / "development")}, clear=False
+                "os.environ", {"USK_TASK_ROOT": str(configured), "USK_DEV_ROOT": str(Path(temporary) / "development")}, clear=False
             ):
                 with self.assertRaisesRegex(ValueError, "canonical task root"):
                     development_layout.default_task_root(source)
@@ -474,7 +490,7 @@ class DevelopmentLayoutTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary) / "source"
             source.mkdir()
-            with mock.patch.dict("os.environ", {"FACMAN_DEV_ROOT": str(Path(temporary) / "development")}, clear=False):
+            with mock.patch.dict("os.environ", {"USK_DEV_ROOT": str(Path(temporary) / "development")}, clear=False):
                 target = development_layout.task_root(source, "TASK-01")
                 target.mkdir(parents=True)
                 (target / "unknown.txt").write_text("preserve", encoding="utf-8")
@@ -485,7 +501,7 @@ class DevelopmentLayoutTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary) / "source"
             source.mkdir()
-            with mock.patch.dict("os.environ", {"FACMAN_DEV_ROOT": str(Path(temporary) / "development")}, clear=False):
+            with mock.patch.dict("os.environ", {"USK_DEV_ROOT": str(Path(temporary) / "development")}, clear=False):
                 target = development_layout.task_root(source, "TASK-01")
                 development_layout.ensure_task_root(target, source, "TASK-01")
                 marker = json.loads((target / development_layout.MARKER_NAME).read_text(encoding="utf-8"))
@@ -502,7 +518,7 @@ class DevelopmentLayoutTests(unittest.TestCase):
             external = Path(temporary) / "development"
             source.mkdir()
             with mock.patch.dict(
-                "os.environ", {"FACMAN_DEV_ROOT": str(external)}, clear=False
+                "os.environ", {"USK_DEV_ROOT": str(external)}, clear=False
             ):
                 original = development_layout.task_root(source, "TASK-01")
                 moved = development_layout.task_root(source, "TASK-02")
@@ -517,7 +533,7 @@ class DevelopmentLayoutTests(unittest.TestCase):
             external = Path(temporary) / "development"
             source.mkdir()
             with mock.patch.dict(
-                "os.environ", {"FACMAN_DEV_ROOT": str(external)}, clear=False
+                "os.environ", {"USK_DEV_ROOT": str(external)}, clear=False
             ):
                 root = development_layout.worktree_root(source)
                 (root / "task-existing").mkdir(parents=True)
@@ -535,9 +551,9 @@ class DevelopmentLayoutTests(unittest.TestCase):
             source = Path(temporary) / "source"
             external = Path(temporary) / "development"
             source.mkdir()
-            branch = "task/FACMAN-TEST-01"
+            branch = "task/USK-TEST-01"
             with mock.patch.dict(
-                "os.environ", {"FACMAN_DEV_ROOT": str(external)}, clear=False
+                "os.environ", {"USK_DEV_ROOT": str(external)}, clear=False
             ):
                 development_layout.ensure_worktree_store(source)
                 path = development_layout.canonical_worktree_path(source, branch)

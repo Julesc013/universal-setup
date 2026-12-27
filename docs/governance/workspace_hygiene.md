@@ -2,19 +2,27 @@
 
 Universal Setup uses one clean primary control checkout and at most one
 secondary task worktree. Builds, package staging, qualification evidence, and
-task worktrees live in the shared external development store selected by
-`FACMAN_DEV_ROOT`; they do not live in the source checkout or at a drive root.
+task worktrees live in the external development store selected by
+`USK_DEV_ROOT`; they do not live in the source checkout or at a drive root.
 
 ```text
 <development-base>/
-  repositories/<repository-name-and-path-key>/
+  usk-repositories/<repository-name-and-path-key>/
     tasks/<task-or-branch-id>/
-      .facman-development-root.v1.json
+      .usk-development-root.v1.json
     worktrees/
-      .facman-worktree-store.v1.json
+      .usk-worktree-store.v1.json
       .records/<branch-and-hash>.json
       <task-or-branch-id>/
 ```
+
+**Migration:** set `USK_DEV_ROOT` to an absolute development directory. Remove
+a stale `USK_TASK_ROOT` override and use `paths` to find the new canonical path.
+Task identity overrides are `USK_TASK_ID` and `USK_WORK_ITEM`. Rebuild disposable
+outputs there. Older stores and markers are neither auto-imported nor cleaned;
+preserve evidence and explicitly include retained roots in storage observations.
+Update callers of JSON reports to the `usk.*` schema names and the VM probe to
+the new task environment before running it. No credentials are migrated.
 
 Linked worktrees resolve the shared control checkout through Git's common
 directory. Store and worktree records bind the repository, control checkout,
@@ -61,8 +69,8 @@ additional protections.
 
 ## Resource admission
 
-Output creation requires an explicit absolute, non-linked `FACMAN_DEV_ROOT`.
-`FACMAN_TASK_ROOT` must identify the canonical task root. Read-only layout discovery
+Output creation requires an explicit absolute, non-linked `USK_DEV_ROOT`.
+`USK_TASK_ROOT` must identify the canonical task root. Read-only layout discovery
 retains its portable fallback; creating output does not use that fallback.
 
 `doctor --measure` counts the entire repository development area: worktrees,

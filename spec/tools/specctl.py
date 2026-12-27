@@ -957,6 +957,61 @@ def local_link_errors(root: Path, page: Path, body: str) -> list[str]:
     return errors
 
 
+def validate_roadmap(plan: dict, reqs: dict, tasks: dict, decisions: list) -> None:
+    """Keep the successor graph total, acyclic and incapable of asserting a pass."""
+    def require(ok, message):
+        if not ok:
+            raise SpecError('plan/roadmap.v2.json: ' + message)
+
+    def exact(obj, keys):
+        return isinstance(obj, dict) and set(obj) == set(keys)
+
+    def phrase(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    require(exact(plan, ('schema', 'target', 'stage', 'authority', 'work', 'designs',
+                         'requirements', 'prior_tasks', 'decisions')), 'unexpected plan shape')
+    require(plan['schema'] == 'usk.spec.roadmap/2' and plan['target'] == '2.0.0'
+            and plan['stage'] == 'planning' and plan['authority'] is False, 'planning only')
+    work = plan['work']
+    require(exact(work, (f'{i:02d}' for i in range(1, 36))), 'work catalogue mismatch')
+
+    def references(values):
+        return (isinstance(values, list) and all(phrase(x) and x in work for x in values)
+                and len(values) == len(set(values)))
+
+    for key, item in work.items():
+        require(exact(item, ('stage', 'title', 'needs', 'exit', 'negative'))
+                and all(phrase(item[x]) for x in ('stage', 'title', 'exit', 'negative'))
+                and references(item['needs']), 'invalid work item ' + key)
+    graph = {k: v['needs'] for k, v in work.items()}
+    errors = graph_errors(graph, 'roadmap')
+    require(not errors, '; '.join(errors))
+    pending = ['27']
+    required = set()
+    while pending:
+        current = pending.pop()
+        if current not in required:
+            required.add(current)
+            pending.extend(graph[current])
+    require(required == {f'{i:02d}' for i in range(1, 28)}, 'incomplete or expanded 2.0 gate')
+    require(exact(plan['prior_tasks'], tasks) and all(
+        values and references(values) for values in plan['prior_tasks'].values()), 'lost prior task')
+    require(exact(plan['decisions'], (d['id'] for d in decisions)) and all(
+        phrase(v) for v in plan['decisions'].values()), 'lost decision')
+    require(exact(plan['requirements'], reqs), 'lost requirement')
+    for rid, route in plan['requirements'].items():
+        require(exact(route, ('scope', 'work')) and phrase(route['work'])
+                and route['work'] in work and route['scope'] in ('Gate', 'Engineering', 'Later')
+                and ((route['scope'] == 'Later') == (route['work'] not in required)),
+                'invalid disposition ' + rid)
+    require(exact(plan['designs'], (f'V2-{n:02d}' for n in range(1, 33))), 'lost design')
+    for key, row in plan['designs'].items():
+        require(exact(row, ('work', 'obligation', 'oracle')) and all(map(phrase, row.values()))
+                and row['work'] in work, 'invalid test design ' + key)
+
+
+
 def load_bundle(root: Path) -> dict:
     files = safe_files(root)
     manifest = load_json(root / 'manifest.json')
@@ -1050,6 +1105,8 @@ def load_bundle(root: Path) -> dict:
     errors.extend(programme_status_errors(root, programme_status, decisions))
     if errors:
         raise SpecError('\n'.join(errors))
+    roadmap = load_json(root/'plan/roadmap.v2.json')
+    validate_roadmap(roadmap, reqs, tasks, decisions)
     repository_status = load_json(root/'integration/repository-status.json')
     if repository_status.get('schema') != 'usk.spec.repository-status/1':
         raise SpecError('integration/repository-status.json: unsupported schema')
@@ -1073,7 +1130,7 @@ def load_bundle(root: Path) -> dict:
         if digest(record_path.read_bytes()) != adoption.get('record_sha256'):
             raise SpecError('integration/repository-status.json: adoption record digest mismatch')
     return {'root':root,'files':files,'manifest':manifest,'repository_status':repository_status,
-            'release_selection':release_selection,'programme_status':programme_status,
+            'release_selection':release_selection,'programme_status':programme_status,'roadmap':roadmap,
             'docs':docs,'requirements':reqs,'tasks':tasks,'cases':cases,'decisions':decisions}
 
 
@@ -1111,7 +1168,7 @@ def index_outputs(bundle: dict) -> dict[str,str]:
         text=intro+'# '+title+'\n\n'
         if depth==0:
             text+='**Proposed engineering baseline. No runtime or release authority is granted.**\n\n'
-            text+='[Start here](start-here.md) · [Adoption](integration/adoption.md) · [Authority](governance/authority.md) · [Source scope](provenance/baseline.md) · [Task programme](execution/implementation-plan.md)\n\n'
+            text+='[Start here](start-here.md) · [Adoption](integration/adoption.md) · [Authority](governance/authority.md) · [Source scope](provenance/baseline.md) · [2.0 plan](plan/foundation.md) · [Legacy programme](execution/implementation-plan.md)\n\n'
             text+=f"{len(bundle['docs'])} concepts; {len(bundle['requirements'])} requirements; {len(bundle['cases'])} acceptance designs (not run); {len(bundle['tasks'])} inactive WorkUnits.\n\n"
         else:
             text+='[Bundle index]('+('../'*depth)+'index.md)\n\n'
@@ -1175,13 +1232,14 @@ def next_tasks(bundle:dict, completed:list[str]) -> dict:
                           'execution_authorized_by_template':False,
                           'campaign_binding_available':True,
                           'classification':'dependency-ready definition; derive exact campaign binding before work'})
-    return {'status':'binding-required','assumed_completed':completed,'actual_completion_verified':False,
+    return {'status':'binding-required','programme':'legacy-1.x-templates','assumed_completed':completed,'actual_completion_verified':False,
             'campaign':'USK-SPEC-TO-RELEASE-01','candidates':ready}
 
 
 def status_report(bundle: dict) -> dict:
     adoption = bundle['repository_status']['adoption']
     release = bundle['release_selection']['decisions']['OD-008']['selected']
+    roadmap = bundle['roadmap']
     profile = bundle['release_selection']['decisions']['OD-002']['selected']
     programme = bundle['programme_status']
     return {'spec_version':bundle['manifest']['spec_version'],
@@ -1190,17 +1248,23 @@ def status_report(bundle: dict) -> dict:
             'adoption_record':adoption['record'],
             'adoption_workunit':adoption['workunit_id'],
             'import_manifest_adoption':bundle['manifest']['adoption'],
-            'development_train':release['development_train'],
-            'target_release':release['target_release'],
-            'release_product_name':release['product_name'],
-            'selected_release_readiness':release['current_release_readiness'],
-            'release_readiness':programme['release_1_1']['readiness'],
+            'development_train':'2.0',
+            'target_release':roadmap['target'],
+            'release_product_name':'Universal Setup',
+            'selected_release_readiness':'not established',
+            'release_readiness':'not_established',
+            'planning_stage':roadmap['stage'],
+            'planned_items':len(roadmap['work']),
+            'additional_test_designs':len(roadmap['designs']),
+            'legacy_1_1':{'target_release':release['target_release'],
+                          'graphical_adapter':profile['first_graphical_adapter'],
+                          'readiness':programme['release_1_1']['readiness']},
             'release_1_1_predicates':{
                 key:programme['release_1_1'][key] for key in sorted(RELEASE_PREDICATES)},
             'full_spec_baseline':programme['full_spec_baseline'],
-            'initial_profile':{'os_family':profile['os_family'],'architecture':profile['architecture'],
-                               'filesystem':profile['mutation_filesystem'],
-                               'graphical_adapter':profile['first_graphical_adapter']},
+            'initial_profile':{'os_family':'Windows NT','architecture':'x64',
+                               'filesystem':'local NTFS','graphical_adapter':'Win32 OEM+',
+                               'status':'candidate_only'},
             'authority_granted_by_spec_projection':False,
             'campaign_authority':programme['campaign_authority'],
             'concepts':len(bundle['docs']),
@@ -1479,7 +1543,7 @@ def main(argv:list[str]|None=None) -> int:
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     sub=ap.add_subparsers(dest='cmd',required=True)
-    sub.add_parser('validate');sub.add_parser('status');sub.add_parser('schema-check')
+    sub.add_parser('validate');sub.add_parser('status');sub.add_parser('roadmap');sub.add_parser('schema-check')
     p=sub.add_parser('index');p.add_argument('--check',action='store_true')
     p=sub.add_parser('search');p.add_argument('query')
     p=sub.add_parser('show');p.add_argument('id')
@@ -1496,6 +1560,7 @@ def main(argv:list[str]|None=None) -> int:
         root=args.root.absolute()
         b=load_bundle(root)
         if args.cmd=='validate':result={'status':'PASS','concepts':len(b['docs']),'requirements':len(b['requirements']),'acceptance_designs':len(b['cases']),'inactive_workunits':len(b['tasks']),'runtime_tests_run':0}
+        elif args.cmd=='roadmap':result=b['roadmap']
         elif args.cmd=='status':result=status_report(b)
         elif args.cmd=='index':result=generate_index(b,args.check)
         elif args.cmd=='schema-check':result=schema_check(b)

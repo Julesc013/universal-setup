@@ -3,12 +3,14 @@ type: "Engineering Specification"
 title: "Module responsibilities and dependency direction"
 description: "Decompose around sources of authority and replacement boundaries, not file extensions or language versions."
 tags: ["universal-setup","architecture"]
-generated: {"by": "chatgpt/gpt-6-astra-pro","at": "2026-09-20T12:23:08Z"}
+generated: {"by": "chatgpt/gpt-6-astra-pro","at": "2026-12-28T01:16:50+11:00"}
 sources: [{"id": "REPO-ROOT","resource": "https://github.com/Julesc013/universal-setup/blob/0ca648a2c4fa8a37bb78a22639578093aecf6254/tools/structure_policy_check.py","title": "Universal Setup pinned root/structure validator"},{"id": "USR-REVIEW","resource": "urn:sha256:093e0aac0c7dc6e344967a1433b2517f2f5cfcaf5be4e566cccb6b38f24a0bfa","title": "User-supplied June provider architecture review; historical"},{"id": "CONVERSATION","resource": "urn:usk:input:current-conversation-design","title": "Current conversation: enterprise synthesis and specification-authoring request; not a full transcript export"}]
-usk_spec: {"profile": "usk-engineering/0.1.0-draft.1","id": "USK-S-MODULES","revision": "1","status": "proposed","authority": "engineering-intent-only-after-adoption","owner": "universal-setup","layer": "design","depends_on": ["USK-S-VISION"]}
+usk_spec: {"profile": "usk-engineering/0.1.0-draft.1","id": "USK-S-MODULES","revision": "2","status": "proposed","authority": "engineering-intent-only-after-adoption","owner": "universal-setup","layer": "design","depends_on": ["USK-S-VISION"]}
 ---
 
 # Module responsibilities and dependency direction
+
+> **2.0 planning:** [Current architecture and precedence](../plan/foundation.md). Earlier 1.x sequencing, first-shell and language choices below are historical. Keep applicable requirements, tests and evidence; this document does not qualify an implementation.
 
 ## Layer graph
 ```text

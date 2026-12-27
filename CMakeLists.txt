@@ -586,6 +586,15 @@ endif()
 if(USK_BUILD_TESTS)
   enable_testing()
 
+  # Private design probe. No shipped library or SDK exports these symbols.
+  add_executable(usk_presentation_select
+    runtime/setup/presentation/select.c tests/native/usk_presentation_select.c)
+  target_include_directories(usk_presentation_select PRIVATE runtime/setup/presentation)
+  set_target_properties(usk_presentation_select PROPERTIES
+    C_STANDARD 90 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+  usk_enable_strict_warnings(usk_presentation_select)
+  add_test(NAME usk_presentation_select COMMAND usk_presentation_select)
+
   if(WIN32)
     # Link the actual client transport without service channel/controller/engine.
     add_executable(usk_publisher_transport_client_smoke tests/native/usk_publisher_transport_client_smoke.cpp)
@@ -1206,8 +1215,8 @@ if(USK_BUILD_TESTS)
   # An explicit local root can keep fixtures inside an existing approved output
   # area when long repository/task names exceed the supported Windows envelope.
   if(NOT DEFINED USK_TEST_TEMP_ROOT OR "${USK_TEST_TEMP_ROOT}" STREQUAL "")
-    if(DEFINED ENV{FACMAN_TASK_ROOT} AND NOT "$ENV{FACMAN_TASK_ROOT}" STREQUAL "")
-      set(USK_TEST_TEMP_ROOT "$ENV{FACMAN_TASK_ROOT}/t")
+    if(DEFINED ENV{USK_TASK_ROOT} AND NOT "$ENV{USK_TASK_ROOT}" STREQUAL "")
+      set(USK_TEST_TEMP_ROOT "$ENV{USK_TASK_ROOT}/t")
     else()
       set(USK_TEST_TEMP_ROOT "${CMAKE_CURRENT_BINARY_DIR}/test-tmp")
     endif()

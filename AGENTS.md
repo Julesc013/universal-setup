@@ -18,12 +18,12 @@
 ## Universal Setup continuation
 
 Continue USK-SPEC-TO-RELEASE-01 using existing campaign records, active bindings,
-repository engineering memory and the FacMan task's compact checkpoint. AIDE is
+repository engineering memory and the current owner request. AIDE is
 optional development tooling. This import does not start a goal, campaign or
 queue, replace the current implementation, or activate AIDE execution pools.
 
 Use one primary writer, the existing worktree/build/laboratory and configured
-FacMan output root. The owner removed the fixed 20GiB campaign stop on
+USK_DEV_ROOT output store. The owner removed the fixed 20GiB campaign stop on
 2026-10-17: continue development and retire verified disposable outputs. Keep
 the 10GiB disk reserve, 2GiB RAM reserve and one-heavy-job limit. Preserve
 coherent unfinished work with honest checkpoints. Use the existing Windows 10

@@ -11,11 +11,11 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-MARKER_NAME = ".facman-development-root.v1.json"
-MARKER_SCHEMA = "facman.development_root.v1"
-WORKTREE_STORE_MARKER_NAME = ".facman-worktree-store.v1.json"
-WORKTREE_STORE_SCHEMA = "facman.worktree_store.v1"
-WORKTREE_RECORD_SCHEMA = "facman.worktree_record.v1"
+MARKER_NAME = ".usk-development-root.v1.json"
+MARKER_SCHEMA = "usk.development_root.v1"
+WORKTREE_STORE_MARKER_NAME = ".usk-worktree-store.v1.json"
+WORKTREE_STORE_SCHEMA = "usk.worktree_store.v1"
+WORKTREE_RECORD_SCHEMA = "usk.worktree_record.v1"
 WORKTREE_RECORD_DIRECTORY = ".records"
 DEFAULT_RETENTION_DAYS = 7
 DEFAULT_MAX_TASK_ROOTS = 8
@@ -58,7 +58,7 @@ def repository_key(source_root: Path) -> str:
 
 
 def current_task_id(source_root: Path) -> str:
-    for name in ("FACMAN_TASK_ID", "FACMAN_WORK_ITEM"):
+    for name in ("USK_TASK_ID", "USK_WORK_ITEM"):
         configured = os.environ.get(name, "").strip()
         if configured:
             return configured
@@ -95,26 +95,26 @@ def slug(value: str, *, fallback: str = "local", limit: int = 64) -> str:
 
 
 def development_base() -> Path:
-    configured = os.environ.get("FACMAN_DEV_ROOT", "").strip()
+    configured = os.environ.get("USK_DEV_ROOT", "").strip()
     if configured:
         return Path(configured).expanduser().resolve()
     if os.name == "nt":
         local_app_data = os.environ.get("LOCALAPPDATA", "").strip()
         if local_app_data:
-            return (Path(local_app_data) / "FacMan" / "Development").resolve()
+            return (Path(local_app_data) / "UniversalSetup" / "Development").resolve()
     cache = os.environ.get("XDG_CACHE_HOME", "").strip()
     base = Path(cache).expanduser() if cache else Path.home() / ".cache"
-    return (base / "facman" / "development").resolve()
+    return (base / "usk" / "development").resolve()
 
 
 def require_configured_development_base() -> Path:
     """Admission for writes: never silently create a fallback store."""
-    configured = os.environ.get("FACMAN_DEV_ROOT", "").strip()
+    configured = os.environ.get("USK_DEV_ROOT", "").strip()
     if not configured:
-        raise ValueError("FACMAN_DEV_ROOT is required before creating campaign outputs")
+        raise ValueError("USK_DEV_ROOT is required before creating campaign outputs")
     path = Path(configured).expanduser()
     if not path.is_absolute() or path == Path(path.anchor):
-        raise ValueError("FACMAN_DEV_ROOT must be an absolute non-drive-root directory")
+        raise ValueError("USK_DEV_ROOT must be an absolute non-drive-root directory")
     for ancestor in (path, *path.parents):
         if ancestor.exists():
             attributes = getattr(ancestor.lstat(), "st_file_attributes", 0)
@@ -124,7 +124,7 @@ def require_configured_development_base() -> Path:
 
 
 def repository_root(source_root: Path) -> Path:
-    return development_base() / "repositories" / repository_key(source_root)
+    return development_base() / "usk-repositories" / repository_key(source_root)
 
 
 def task_root(source_root: Path, task_id: str | None = None) -> Path:
@@ -139,12 +139,12 @@ def default_task_root(source_root: Path, task_id: str | None = None) -> Path:
         if ancestor.exists() and (ancestor.is_symlink() or getattr(ancestor.lstat(), "st_file_attributes", 0) & 0x400):
             raise ValueError(f"development task path crosses a link: {ancestor}")
     expected = raw.resolve()
-    if not expected.is_relative_to(base / "repositories"):
+    if not expected.is_relative_to(base / "usk-repositories"):
         raise ValueError("development task root escapes the configured repository store")
-    configured = os.environ.get("FACMAN_TASK_ROOT", "").strip()
+    configured = os.environ.get("USK_TASK_ROOT", "").strip()
     if configured:
         if Path(configured).expanduser().resolve() != expected:
-            raise ValueError("FACMAN_TASK_ROOT must match the canonical task root")
+            raise ValueError("USK_TASK_ROOT must match the canonical task root")
     return expected
 
 
@@ -190,7 +190,7 @@ def ensure_worktree_store(
     now = utc_now()
     expected = {
         "schema": WORKTREE_STORE_SCHEMA,
-        "owner": "facman-development",
+        "owner": "usk-development",
         "kind": "worktree-store",
         "repository_key": repository_key(source),
         "source_root": str(source),
@@ -222,7 +222,7 @@ def read_worktree_store(source_root: Path) -> Path:
         raise ValueError(f"invalid development worktree marker {marker}: {exc}") from exc
     expected = {
         "schema": WORKTREE_STORE_SCHEMA,
-        "owner": "facman-development",
+        "owner": "usk-development",
         "kind": "worktree-store",
         "repository_key": repository_key(source),
         "source_root": str(source),
@@ -263,7 +263,7 @@ def write_worktree_record(
     now = utc_now()
     expected = {
         "schema": WORKTREE_RECORD_SCHEMA,
-        "owner": "facman-development",
+        "owner": "usk-development",
         "kind": "worktree",
         "repository_key": repository_key(source_root),
         "source_root": str(control_source_root(source_root)),
@@ -304,7 +304,7 @@ def read_worktree_record(source_root: Path, path: Path, branch: str) -> dict[str
         raise ValueError(f"invalid worktree ownership record {record_path}: {exc}") from exc
     expected = {
         "schema": WORKTREE_RECORD_SCHEMA,
-        "owner": "facman-development",
+        "owner": "usk-development",
         "kind": "worktree",
         "repository_key": repository_key(source_root),
         "source_root": str(control_source_root(source_root)),
@@ -352,7 +352,7 @@ def ensure_task_root(path: Path, source_root: Path, task_id: str) -> Path:
     now = utc_now()
     expected = {
         "schema": MARKER_SCHEMA,
-        "owner": "facman-development",
+        "owner": "usk-development",
         "kind": "task-root",
         "repository_key": repository_key(source),
         "source_root": str(source),
@@ -379,7 +379,7 @@ def read_marker(path: Path, source_root: Path | None = None) -> dict[str, object
         payload = json.loads(marker.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"invalid development ownership marker {marker}: {exc}") from exc
-    if payload.get("schema") != MARKER_SCHEMA or payload.get("owner") != "facman-development":
+    if payload.get("schema") != MARKER_SCHEMA or payload.get("owner") != "usk-development":
         raise ValueError(f"unrecognized development ownership marker: {marker}")
     if payload.get("kind") != "task-root":
         raise ValueError(f"development marker does not authorize task-root cleanup: {marker}")
