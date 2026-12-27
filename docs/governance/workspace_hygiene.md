@@ -75,8 +75,10 @@ retains its portable fallback; creating output does not use that fallback.
 
 `doctor --measure` counts the entire repository development area: worktrees,
 tasks, labs, sibling builds, packages, caches, and other files. It also counts
-the canonical source checkout and Git database, and the same repository's old
-Windows fallback store. Supply remaining attributable legacy locations with
+the canonical source checkout and Git database. On Windows, when LOCALAPPDATA
+is available, it includes this repository's UniversalSetup fallback store.
+It does not discover stores under a previous consumer namespace. Explicitly
+include all attributable retained locations, including previous stores, with
 `--extra-root <exact-path>` or `--extra-roots-file <existing-inventory.json>`. Known retained external roots can also be stored as the same JSON array in `retained-storage-roots.json` directly under the existing repository store. Admission, monitoring and doctor automatically include this bounded, nonlinked registration; it supplies no output or deletion authority.
 Observation does not authorize deletion.
 Overlapping roots and allocated hard-link storage are counted once. Logical bytes
@@ -94,8 +96,11 @@ python tools\workspace_hygiene.py run --disk-bytes 1073741824 `
 
 The estimates must describe the actual job. A kernel lock admits one heavy job
 across cooperating runners, charging its complete estimate before launch. The
-existing 20 GiB storage quota, eight task roots, one secondary worktree, and
-seven-day task retention remain. Admission also retains 10 GiB free on each
+helper still enforces a 20 GiB storage ceiling, eight task roots, one
+secondary worktree and seven-day task retention. The owner retired the
+separate fixed campaign stop on 17 October 2026; that decision did not
+remove the helper's enforced ceiling. Keep retained evidence counted.
+Admission also retains 10 GiB free on each
 affected volume and 2 GiB available RAM and commit headroom, in addition to the
 estimate. Jobs may tighten these limits but cannot weaken them. Worktree creation
 uses the same lock and checks a conservative 256 MiB disk / 128 MiB RAM estimate.
