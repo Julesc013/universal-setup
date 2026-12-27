@@ -3,12 +3,14 @@ type: "Engineering Specification"
 title: "Setup application service and presentation model"
 description: "One setup meaning behind native GUI, TUI, CLI and embedded maintenance."
 tags: ["universal-setup","interfaces"]
-generated: {"by": "chatgpt/gpt-6-astra-pro","at": "2026-09-20T12:23:08Z"}
+generated: {"by": "chatgpt/gpt-6-astra-pro","at": "2026-12-28T01:16:50+11:00"}
 sources: [{"id": "CONVERSATION","resource": "urn:usk:input:current-conversation-design","title": "Current conversation: enterprise synthesis and specification-authoring request; not a full transcript export"},{"id": "USR-FACMAN","resource": "urn:sha256:1a9b48f9aa23e01f88739d70a2394438e33c2a48d8e6f0ccc9204cfe40e649a4","title": "User-supplied September 6 FacMan and native-interface programme; historical"},{"id": "USR-SYSPANE","resource": "urn:sha256:0bb15977ef76559f166352751b0043060ff240a844d97d6a7b74a41e95185879","title": "User-supplied SysPane setup integration review"}]
-usk_spec: {"profile": "usk-engineering/0.1.0-draft.1","id": "USK-S-PRESENT","revision": "1","status": "proposed","authority": "engineering-intent-only-after-adoption","owner": "universal-setup","layer": "design","depends_on": ["USK-S-API","USK-S-OPS"]}
+usk_spec: {"profile": "usk-engineering/0.1.0-draft.1","id": "USK-S-PRESENT","revision": "2","status": "proposed","authority": "engineering-intent-only-after-adoption","owner": "universal-setup","layer": "design","depends_on": ["USK-S-API","USK-S-OPS"]}
 ---
 
 # Setup application service and presentation model
+
+> **2.0 planning:** [Current architecture and precedence](../plan/foundation.md). Earlier 1.x sequencing, first-shell and language choices below are historical. Keep applicable requirements, tests and evidence; this document does not qualify an implementation.
 
 ## Stable view model
 A SetupPresentationSnapshot contains product identity, installation observation, supported/available actions, current selection, expected revision, component/prerequisite choices, plan summary, effect groups, space/restart estimates, warnings, progress, terminal result and recovery actions. The snapshot is immutable derived state, not another installation database.

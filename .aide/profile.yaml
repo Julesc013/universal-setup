@@ -23,6 +23,6 @@ local_state:
 notes: >
   Existing release/index campaign records, exact bindings and engineering memory
   remain authoritative. This tooling import creates no goal, campaign or queue.
-  Builds, tests, logs and laboratory continue through the existing FacMan output
-  root and resource guard: 20GiB campaign cap, 10GiB disk reserve, 2GiB RAM reserve,
+  Builds, tests, logs and laboratory continue through the configured USK_DEV_ROOT
+  and resource guard: 10GiB disk reserve, 2GiB RAM reserve,
   one heavy job. No AIDE job pool, provider, model, global setting or worker is activated.

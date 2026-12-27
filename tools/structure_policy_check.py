@@ -6,6 +6,11 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+if __package__:
+    from .language_runtime_policy_check import GUI_ADAPTERS
+else:
+    from language_runtime_policy_check import GUI_ADAPTERS
+
 ROOT = Path(__file__).resolve().parents[1]
 
 ALLOWED_TOP_LEVEL = {
@@ -47,6 +52,7 @@ ALLOWED_SETUP_MODULES = {
     "package",
     "plan",
     "policy",
+    "presentation",
     "resolver",
     "rollback",
     "state",
@@ -91,7 +97,7 @@ def main() -> int:
     problems.extend(check_children("release/index", ALLOWED_RELEASE_INDEX))
     problems.extend(check_children("release/packaging", ALLOWED_PACKAGING_ROOTS))
     problems.extend(check_children("apps", ALLOWED_APPS))
-    problems.extend(check_children("apps/gui", set()))
+    problems.extend(check_children("apps/gui", GUI_ADAPTERS))
     problems.extend(check_no_language_version_runtime_buckets())
     problems.extend(check_required_paths())
     problems.extend(check_forbidden_product_semantics())

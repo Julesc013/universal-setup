@@ -1,52 +1,26 @@
 # Universal Setup
 
-Universal Setup is the product-agnostic setup authority for install, verify,
-repair, uninstall, rollback, installed-state manifests, and setup audit.
+Universal Setup is developing a reusable installer and distribution system.
+Start with a finished application, an existing installer or a source client.
+The goal is to build the appropriate deliverables and let each installation's
+actual owner maintain it through interchangeable native, terminal and programmatic clients.
 
-It is not/not yet a GUI wizard, store, DRM system, background updater, launcher
-orchestrator, or product-specific installer. Product repositories supply
-identity, payloads, policy, recipes, branding, and user-facing text. Universal
-Setup supplies deterministic setup transaction machinery and thin platform
-adapters.
+**Planning target: 2.0.0. No supported product release.** The 1.0.0 CMake
+SDK and C ABI v1 below describe current experimental implementations.
+The 1.1 plan is retained for historical evidence. A source merge, candidate
+package or passing core build is not deployment qualification.
 
-## Ownership
+- [Release train and next implementation slices](docs/roadmap.md)
+- [2.0 architecture and transition decisions](spec/plan/foundation.md)
+- [Worked authoring, distribution, UI and recovery journeys](spec/plan/delivery.md)
+- [Work graph, old-to-new mapping and independent test designs](spec/plan/roadmap.v2.json)
+- [Development workspace and environment migration](docs/governance/workspace_hygiene.md)
 
-Universal Setup must not contain product
-semantics. It knows products, components, payloads, install plans,
-installed-state records, transactions, platform capabilities, and audit.
-
-*For example:*
-```text
-universal-setup     install / repair / uninstall / rollback authority
-universal-launcher  cross-product orchestration and launch plans
-factorio-launcher   FacMan product binding and app frontends
-```
-
-## Proof Role
-
-Universal Setup should learn from projects' real setup requirements without
-becoming product-specific. 
-
-Permanent rule:
-
-```text
-Universal setup mutates installed software state.
-Universal launcher orchestrates runnable product state.
-Product bindings interpret product-specific facts.
-Frontends present commands and reports.
-Contracts preserve compatibility.
-Validators prevent regression.
-```
-
-*For example:*
-```text
-Factorio proves the universal launcher through FacMan.
-Dominium proves the universal setup.
-FacMan ships as the first serious Factorio product binding.
-```
-*FacMan may call Universal Setup for managed
-Factorio installs later, but FacMan is not the proof project for setup
-mutation.*
+Application repositories own their identity, business rules, data policy,
+branding and adoption pins. This repository owns the generic contracts,
+builder, lifecycle and stock interfaces. Packaging a product must not make
+the application take a dependency on Universal Setup. An embedded manager
+and its own installer are independent consumers.
 
 ## Durable Layout
 
@@ -65,20 +39,9 @@ cmake/      native build policy
 archive/    retained planning/prototype material
 ```
 
-The app grammar is:
-
-```text
-apps/
-  cli/
-  tui/
-  daemon/
-  gui/
-```
-
-Universal Setup does not own product GUI matrices. Products can ship GUI
-frontends over setup command contracts, but setup mutation, ownership,
-transaction, rollback, state, and audit logic stay in this repo's runtime and
-contracts.
+Stock GUI and TUI renderers are planned. The private presentation selection
+probe is built with tests, not installed in the SDK. See the [renderer
+boundary](apps/gui/README.md) before adding toolkit code.
 
 ## Branch and release train
 
@@ -95,14 +58,9 @@ targeted at least weekly when its additional publisher qualification and
 applicable acceptance checks pass. A development checkpoint can retain a
 failed publisher qualification; it does not establish deployment readiness.
 
-As of 2026-10-18, the latest publisher run for the source integrated by
-[PR #257](https://github.com/Julesc013/universal-setup/pull/257) passed both
-source-free Windows repair recovery cohorts within the unchanged request
-contract, but failed packaged startup and owned service retirement. Earlier
-recovery timeouts remain retained; production deployment is still unqualified.
-The separate
-`publisher-qualification` check reports that work without preventing core
-build/test results from being produced.
+The [October promotion](https://github.com/Julesc013/universal-setup/pull/321)
+retains interrupted-repair failures. Check the exact candidate's
+`publisher-qualification` result before drawing conclusions about reliability.
 
 See the [repository branch model](docs/governance/branch_model.md) and its
 [active machine-readable policy](release/index/branch_policy.v2.toml). The

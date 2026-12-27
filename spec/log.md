@@ -11,3 +11,13 @@ Separated task context inputs, writable paths, explicit read-only paths and forb
 ## 2026-09-21T21:31:51Z — initial product and release direction
 
 Recorded the owner-selected Windows NT x64/local NTFS/WinForms-first development profile, additive ABI and contract compatibility policy, and Universal Setup 1.1 train targeting `1.1.0 — Local Setup Foundation`. OD-002, OD-003 and OD-008 remain open because exact lab qualification, per-change migration evidence, signing identity/custody/trust and publication approval remain outstanding. No runtime, queue, grant, signing, tagging, protected-reference or publication authority was granted.
+
+## 2026-12-28T01:17:20+11:00 — USK-2-RESET-01
+
+Owner-directed 2.0 planning replaces the 1.1 delivery order. The plan and handbook
+record language selection, native experience, distribution and replacement rules.
+All original requirement and task IDs remain traceable in plan/roadmap.v2.json.
+The status projection distinguishes the historical 1.1 evidence from the successor.
+No acceptance outcome, legacy template grant, publication or support status changes.
+Development callers move to the project-owned workspace namespace. Source-only
+renderer policy and the test-only selector are the first separations.

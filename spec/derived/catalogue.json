@@ -39,7 +39,7 @@
       "path": "interfaces/operations-api.md",
       "title": "C ABI, owned operations and language bindings",
       "description": "Expose stable memory, concurrency and progress semantics across native and managed consumers.",
-      "sha256": "6cd6bda76fab70e905b52b16dafce7f7fccfbc6e0dbdebdff64f4f52e187a799",
+      "sha256": "a026984c8183bbb169260d482f4e5e59b44cf25dfb2ef9902e3ba81678df4c48",
       "depends_on": [
         "USK-S-TXN"
       ]
@@ -160,6 +160,16 @@
       ]
     },
     {
+      "id": "USK-S-DELIVERY",
+      "path": "plan/delivery.md",
+      "title": "2.0 delivery and conformance handbook",
+      "description": "Worked product, publication and integration journeys, performance and evidence protocol.",
+      "sha256": "84c9cd599a78410ba47e9aeeed3aa8aa46f12ca107e502dfd36bbc2976f99541",
+      "depends_on": [
+        "USK-S-FOUNDATION"
+      ]
+    },
+    {
       "id": "USK-S-ENT",
       "path": "enterprise/deployment.md",
       "title": "Enterprise endpoint deployment and prerequisite orchestration",
@@ -183,6 +193,19 @@
       ]
     },
     {
+      "id": "USK-S-FOUNDATION",
+      "path": "plan/foundation.md",
+      "title": "Universal Setup 2.0: product and architecture",
+      "description": "Planning direction, portability, ownership, native presentation, reuse and transition gates.",
+      "sha256": "92dcae4c8c193349987646b5439ad7232b2b524454334fd7f96993b8fb1fc08d",
+      "depends_on": [
+        "USK-S-PORT",
+        "USK-S-PRESENT",
+        "USK-S-REL",
+        "USK-S-MODULES"
+      ]
+    },
+    {
       "id": "USK-S-GEN",
       "path": "lifecycle/generations.md",
       "title": "Generations, retention and garbage collection",
@@ -198,7 +221,7 @@
       "path": "interfaces/native-shells.md",
       "title": "Native OEM+ shells, accessibility and appearance",
       "description": "Use platform controls and shared semantics while allowing bounded product branding.",
-      "sha256": "6eb8be702ee8725c6854aad31231b03d5e924f6a51ae9cd4d40b15ed615f705e",
+      "sha256": "c5d9bef1a672656f74b0e33a5c817940ba42db0e8259e474ae674a371386386d",
       "depends_on": [
         "USK-S-PRESENT"
       ]
@@ -282,7 +305,7 @@
       "path": "architecture/modules.md",
       "title": "Module responsibilities and dependency direction",
       "description": "Decompose around sources of authority and replacement boundaries, not file extensions or language versions.",
-      "sha256": "c8427ccfde2b48f1bedf9754f561a9e08ab0c79650c504d12884bc919adbb2ee",
+      "sha256": "bada8c608a4c8a45e77d84b204b7225ac6b1e7f03ac4ca6f9f3b4a448bb25d53",
       "depends_on": [
         "USK-S-VISION"
       ]
@@ -356,7 +379,7 @@
       "path": "build/portability.md",
       "title": "Portability profiles and early compatibility canaries",
       "description": "Separate portable semantics, source standards, loader floors and actual target execution.",
-      "sha256": "dd0ae6008cd5ed7a2227b026e9c1260fcf5812d41b46a20902511b7000a5627a",
+      "sha256": "db3dab9789b4231e03456b3193d4107ceb5f2c122443c8b439807b0ae2513ae5",
       "depends_on": [
         "USK-S-CAPS",
         "USK-S-SDK"
@@ -378,7 +401,7 @@
       "path": "interfaces/presentation.md",
       "title": "Setup application service and presentation model",
       "description": "One setup meaning behind native GUI, TUI, CLI and embedded maintenance.",
-      "sha256": "55e328f14814008a29bc249f9457670aa9a3d67af475809bc1a9c0188f59bfee",
+      "sha256": "573953597f8946edf4b402c94a162c4559c4a3c628a44a73235991ea40fe6f77",
       "depends_on": [
         "USK-S-API",
         "USK-S-OPS"
@@ -433,7 +456,7 @@
       "path": "release/train.md",
       "title": "Release trains, exact locks and maintenance",
       "description": "Version contracts independently and ship bounded support promises through evidence gates.",
-      "sha256": "dba2989059342fd5dd98dd0df21d891fdbe096b858305eae4131281777392d59",
+      "sha256": "2806ad43ebc2809716547343dab176917f4c03849eafa18f635d644fe4f11a8d",
       "depends_on": [
         "USK-S-SDK",
         "USK-S-MIG",
@@ -445,7 +468,7 @@
       "path": "execution/implementation-plan.md",
       "title": "Dependency-ordered implementation programme",
       "description": "Build complete slices while retaining the existing kernel and stopping at unsatisfied authority gates.",
-      "sha256": "1154e73eb1262a57639faa5bbfe841f4cca9cadbb9a5aa6d2e7a169192be5d1e",
+      "sha256": "8e1b642e7a0ed5311664faff434cf3390e3c7870161693627f885434bc919b27",
       "depends_on": [
         "USK-S-WORK",
         "USK-S-PUB",
@@ -479,7 +502,7 @@
       "path": "start-here.md",
       "title": "Start here: specification operating manual",
       "description": "Read, validate, adopt and resume the Universal Setup specification without relying on chat memory.",
-      "sha256": "17f75e3141d7c1278b6732beb4ceb47faa7e0ec96c2a082a45269098dc60eee8",
+      "sha256": "7ca09a0af5342db3f742e5a41e51cd0efc5990552e2685249cd6b4299898a276",
       "depends_on": []
     },
     {

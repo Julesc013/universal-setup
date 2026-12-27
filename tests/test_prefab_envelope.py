@@ -32,6 +32,47 @@ class PrefabEnvelopeTests(unittest.TestCase):
         runtime.write_bytes(b"MZ\x00unit-test-inspect-host\n")
         return compiled / "product.bundle.json", runtime
 
+    def test_native_version_budget_counts_encoded_bytes_before_emission(self) -> None:
+        for version, fits in (("a" * 128, True), ("é" * 64, True),
+                              ("é" * 64 + "1", False), ("é" * 65, False)):
+            with self.subTest(length=len(version.encode())), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                bundle, runtime = self._inputs(root)
+                value = json.loads(bundle.read_bytes())
+                value["product_version"] = version
+                bundle.write_text(json.dumps(value), encoding="utf-8")
+                for profile in ("sidecar", "one_file_carrier"):
+                    out = root / profile
+                    out.mkdir()
+                    if fits:
+                        result = build_envelope(bundle, runtime, profile, out)
+                        self.assertEqual(result["product_version"], version)
+                    else:
+                        with self.assertRaisesRegex(EnvelopeError, "128 UTF-8 bytes"):
+                            build_envelope(bundle, runtime, profile, out)
+                        self.assertEqual(list(out.iterdir()), [])
+
+    def test_existing_envelope_must_also_fit_the_native_reader(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bundle, runtime = self._inputs(root)
+            out = root / "sidecar"
+            out.mkdir()
+            manifest = build_envelope(bundle, runtime, "sidecar", out)
+            # Recreate an internally consistent pre-change envelope without
+            # using the builder for the overlong version.
+            path = out / bundle.name
+            value = json.loads(path.read_bytes())
+            value["product_version"] = manifest["product_version"] = "é" * 65
+            data = (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
+            path.write_bytes(data)
+            manifest["entries"][bundle.name] = {
+                "sha256": hashlib.sha256(data).hexdigest(), "size_bytes": len(data)}
+            (out / "prefab.manifest.json").write_bytes(
+                (json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\n").encode())
+            with self.assertRaisesRegex(EnvelopeError, "128 UTF-8 bytes"):
+                inspect_envelope(out)
+
     def test_both_profiles_are_deterministic_and_reopen_exact_bytes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -2,19 +2,27 @@
 
 Universal Setup uses one clean primary control checkout and at most one
 secondary task worktree. Builds, package staging, qualification evidence, and
-task worktrees live in the shared external development store selected by
-`FACMAN_DEV_ROOT`; they do not live in the source checkout or at a drive root.
+task worktrees live in the external development store selected by
+`USK_DEV_ROOT`; they do not live in the source checkout or at a drive root.
 
 ```text
 <development-base>/
-  repositories/<repository-name-and-path-key>/
+  usk-repositories/<repository-name-and-path-key>/
     tasks/<task-or-branch-id>/
-      .facman-development-root.v1.json
+      .usk-development-root.v1.json
     worktrees/
-      .facman-worktree-store.v1.json
+      .usk-worktree-store.v1.json
       .records/<branch-and-hash>.json
       <task-or-branch-id>/
 ```
+
+**Migration:** set `USK_DEV_ROOT` to an absolute development directory. Remove
+a stale `USK_TASK_ROOT` override and use `paths` to find the new canonical path.
+Task identity overrides are `USK_TASK_ID` and `USK_WORK_ITEM`. Rebuild disposable
+outputs there. Older stores and markers are neither auto-imported nor cleaned;
+preserve evidence and explicitly include retained roots in storage observations.
+Update callers of JSON reports to the `usk.*` schema names and the VM probe to
+the new task environment before running it. No credentials are migrated.
 
 Linked worktrees resolve the shared control checkout through Git's common
 directory. Store and worktree records bind the repository, control checkout,
@@ -61,14 +69,16 @@ additional protections.
 
 ## Resource admission
 
-Output creation requires an explicit absolute, non-linked `FACMAN_DEV_ROOT`.
-`FACMAN_TASK_ROOT` must identify the canonical task root. Read-only layout discovery
+Output creation requires an explicit absolute, non-linked `USK_DEV_ROOT`.
+`USK_TASK_ROOT` must identify the canonical task root. Read-only layout discovery
 retains its portable fallback; creating output does not use that fallback.
 
 `doctor --measure` counts the entire repository development area: worktrees,
 tasks, labs, sibling builds, packages, caches, and other files. It also counts
-the canonical source checkout and Git database, and the same repository's old
-Windows fallback store. Supply remaining attributable legacy locations with
+the canonical source checkout and Git database. On Windows, when LOCALAPPDATA
+is available, it includes this repository's UniversalSetup fallback store.
+It does not discover stores under a previous consumer namespace. Explicitly
+include all attributable retained locations, including previous stores, with
 `--extra-root <exact-path>` or `--extra-roots-file <existing-inventory.json>`. Known retained external roots can also be stored as the same JSON array in `retained-storage-roots.json` directly under the existing repository store. Admission, monitoring and doctor automatically include this bounded, nonlinked registration; it supplies no output or deletion authority.
 Observation does not authorize deletion.
 Overlapping roots and allocated hard-link storage are counted once. Logical bytes
@@ -86,8 +96,11 @@ python tools\workspace_hygiene.py run --disk-bytes 1073741824 `
 
 The estimates must describe the actual job. A kernel lock admits one heavy job
 across cooperating runners, charging its complete estimate before launch. The
-existing 20 GiB storage quota, eight task roots, one secondary worktree, and
-seven-day task retention remain. Admission also retains 10 GiB free on each
+helper still enforces a 20 GiB storage ceiling, eight task roots, one
+secondary worktree and seven-day task retention. The owner retired the
+separate fixed campaign stop on 17 October 2026; that decision did not
+remove the helper's enforced ceiling. Keep retained evidence counted.
+Admission also retains 10 GiB free on each
 affected volume and 2 GiB available RAM and commit headroom, in addition to the
 estimate. Jobs may tighten these limits but cannot weaken them. Worktree creation
 uses the same lock and checks a conservative 256 MiB disk / 128 MiB RAM estimate.

@@ -15,7 +15,7 @@ $lab = [IO.Path]::GetFullPath($LabRoot)
 $volume = Get-Content -LiteralPath $VolumeReceipt -Raw | ConvertFrom-Json
 $vm = Get-VM -Name $vmName
 if ($vm.Id.ToString() -ne $vmId -or $volume.vm_id -ne $vmId -or
-    $vm.State -ne 'Off' -or -not $env:FACMAN_TASK_ROOT -or
+    $vm.State -ne 'Off' -or -not $env:USK_TASK_ROOT -or
     -not $vm.ConfigurationLocation.StartsWith($lab + '\',[StringComparison]::OrdinalIgnoreCase) -or
     $vm.AutomaticCheckpointsEnabled -or (Get-VMMemory -VM $vm).Maximum -gt 2GB) {
     throw 'Exact owned, stopped, memory-bounded campaign VM required'
@@ -29,10 +29,10 @@ function Invoke-GuestCommand {
     $code = @'
 $ErrorActionPreference='Stop'
 if([Security.Principal.WindowsIdentity]::GetCurrent().Name -ne 'BLACKGLASS-WIN1\Jules'){throw 'Expected user context required'}
-$credential=Import-Clixml -LiteralPath $env:FACMAN_PROBE_CREDENTIAL_FILE
-$source=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($env:FACMAN_PROBE_SCRIPT))
-$arguments=[System.Management.Automation.PSSerializer]::Deserialize($env:FACMAN_PROBE_ARGUMENTS)
-$result=Invoke-Command -VMName $env:FACMAN_PROBE_VM_NAME -Credential $credential -ScriptBlock ([scriptblock]::Create($source)) -ArgumentList $arguments
+$credential=Import-Clixml -LiteralPath $env:USK_PROBE_CREDENTIAL_FILE
+$source=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($env:USK_PROBE_SCRIPT))
+$arguments=[System.Management.Automation.PSSerializer]::Deserialize($env:USK_PROBE_ARGUMENTS)
+$result=Invoke-Command -VMName $env:USK_PROBE_VM_NAME -Credential $credential -ScriptBlock ([scriptblock]::Create($source)) -ArgumentList $arguments
 [Console]::WriteLine([System.Management.Automation.PSSerializer]::Serialize($result,64))
 '@
     $start = [Diagnostics.ProcessStartInfo]::new('powershell.exe')
@@ -41,10 +41,10 @@ $result=Invoke-Command -VMName $env:FACMAN_PROBE_VM_NAME -Credential $credential
     $start.RedirectStandardOutput=$true
     $start.RedirectStandardError=$true
     foreach($arg in @('-NoProfile','-NonInteractive','-Command',$code)) { $start.ArgumentList.Add($arg) }
-    $start.Environment['FACMAN_PROBE_CREDENTIAL_FILE']=Join-Path $lab 'guest-credential.dpapi.xml'
-    $start.Environment['FACMAN_PROBE_VM_NAME']=$vmName
-    $start.Environment['FACMAN_PROBE_SCRIPT']=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($ScriptBlock.ToString()))
-    $start.Environment['FACMAN_PROBE_ARGUMENTS']=[System.Management.Automation.PSSerializer]::Serialize($ArgumentList,64)
+    $start.Environment['USK_PROBE_CREDENTIAL_FILE']=Join-Path $lab 'guest-credential.dpapi.xml'
+    $start.Environment['USK_PROBE_VM_NAME']=$vmName
+    $start.Environment['USK_PROBE_SCRIPT']=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($ScriptBlock.ToString()))
+    $start.Environment['USK_PROBE_ARGUMENTS']=[System.Management.Automation.PSSerializer]::Serialize($ArgumentList,64)
     $child=[Diagnostics.Process]::Start($start)
     try {
         $output=$child.StandardOutput.ReadToEndAsync()

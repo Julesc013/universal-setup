@@ -1,9 +1,13 @@
-# GUI App Shell Policy
+# Native setup clients
 
-Universal Setup does not own product GUI implementations. Product repos can
-build GUI frontends over setup command contracts when they need setup preview,
-refusal, audit, or managed-install handoff behavior.
+No stock GUI ships yet. [The 2.0 design](../../spec/plan/foundation.md)
+selects a Win32 reference client first. Each adapter owns controls, native
+resources, accessibility, input and focus. It consumes the same plan,
+decisions, operation IDs and results as the terminal and SDK.
 
-This directory is reserved for reference GUI shell policy only. Toolkit folders
-must not be added here unless a future universal reference frontend is approved
-and remains product-neutral.
+Put product-neutral code only in its declared adapter directory. The source
+guard recognizes win32, winforms, winui, appkit, swiftui, gtk and qt. This is
+a source boundary, not platform admission. Require separate build targets,
+import and dependency inspection, period-specific UX checks and no toolkit
+dependency in planner, SDK, privileged worker or other shells. Third-party
+front ends use the public boundary, never private runtime state.

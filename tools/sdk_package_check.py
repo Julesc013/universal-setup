@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import tomllib
 from pathlib import Path
@@ -70,7 +72,6 @@ def check_data(data: dict[str, object]) -> list[str]:
             "live_mutation_authority",
             "consumer_repin",
             "consumer_adoption",
-            "facman_pin_change",
             "product_execution",
             "signing",
             "publication",
@@ -83,10 +84,12 @@ def check_data(data: dict[str, object]) -> list[str]:
     if not isinstance(observation, dict):
         problems.append("SDK WorkUnit consumer_observation table is required")
     else:
-        if observation.get("facman_stable_usk_pin") != (
-            "3048128963dc718a7c38c1cfcdda9e813a23b0db"
+        # Freeze the complete original receipt, not a live downstream project pin.
+        frozen = json.dumps([scope, observation], sort_keys=True, separators=(",", ":"), default=str)
+        if hashlib.sha256(frozen.encode()).hexdigest() != (
+            "a0912059b9f2a152bd3a840f053d38a4977ba6b16a4cb6db4cb88b0c95ed02bd"
         ):
-            problems.append("FacMan stable USK pin observation changed")
+            problems.append("historical SDK scope or consumer observation changed")
         if observation.get("pin_changed") is not False:
             problems.append("consumer_observation.pin_changed must remain false")
     return problems

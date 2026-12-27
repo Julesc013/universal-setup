@@ -131,6 +131,18 @@ def _validate_runtime(runtime: Path) -> None:
             raise EnvelopeError("Windows machine host lacks PE signature")
 
 
+def _require_native_compatibility(bundle: dict[str, Any]) -> None:
+    """Apply the v1 native product reader's byte limit after generic validation."""
+    if bundle["target"] != "windows-x64":
+        raise EnvelopeError("only the Windows x64 source-level envelope is admitted")
+    try:
+        version = bundle["product_version"].encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise EnvelopeError("Windows v1 product_version must be valid UTF-8") from exc
+    if not 1 <= len(version) <= 128:
+        raise EnvelopeError("Windows v1 product_version must be 1 to 128 UTF-8 bytes")
+
+
 def build_envelope(bundle_path: Path, runtime: Path, profile: str, output_dir: Path) -> dict[str, Any]:
     if profile not in PROFILE_NAMES:
         raise EnvelopeError("unknown envelope profile")
@@ -143,8 +155,7 @@ def build_envelope(bundle_path: Path, runtime: Path, profile: str, output_dir: P
         raise EnvelopeError("output directory must be outside the compiled bundle")
     _validate_runtime(runtime)
     bundle = inspect_bundle(bundle_path)
-    if bundle["target"] != "windows-x64":
-        raise EnvelopeError("only the Windows x64 source-level envelope is admitted")
+    _require_native_compatibility(bundle)
     source_files = {RUNTIME_NAME: runtime,
                     "payload.zip": bundle_path.parent / "payload.zip",
                     "product.bundle.json": bundle_path}
@@ -334,6 +345,7 @@ def inspect_envelope(path: Path, *, scratch_dir: Path | None = None) -> dict[str
             bundle["payload"].get("sha256") != observed["payload.zip"]["sha256"] or \
             bundle["payload"].get("size_bytes") != observed["payload.zip"]["size_bytes"]:
         raise EnvelopeError("envelope and product bundle identities diverged")
+    _require_native_compatibility(bundle)
     if manifest != _manifest(bundle, profile, manifest["entries"]):
         raise EnvelopeError("envelope properties changed")
     return manifest

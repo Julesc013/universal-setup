@@ -3,12 +3,14 @@ type: "Engineering Specification"
 title: "Release trains, exact locks and maintenance"
 description: "Version contracts independently and ship bounded support promises through evidence gates."
 tags: ["universal-setup","release"]
-generated: {"by": "chatgpt/gpt-6-astra-pro","at": "2026-09-20T12:23:08Z"}
+generated: {"by": "chatgpt/gpt-6-astra-pro","at": "2026-12-28T01:16:50+11:00"}
 sources: [{"id": "CONVERSATION","resource": "urn:usk:input:current-conversation-design","title": "Current conversation: enterprise synthesis and specification-authoring request; not a full transcript export"},{"id": "OWNER-DECISION-20260922","resource": "urn:sha256:ed6bab5a72716c8f03e58248c97ff1d69e600e4a14808e3192d7c0b4f92ec9bb","title": "Owner selection of initial platform, compatibility policy and 1.1 release train"}]
-usk_spec: {"profile": "usk-engineering/0.1.0-draft.1","id": "USK-S-REL","revision": "2","status": "proposed","authority": "engineering-intent-only-after-adoption","owner": "universal-setup","layer": "design","depends_on": ["USK-S-SDK","USK-S-MIG","USK-S-TRUST"]}
+usk_spec: {"profile": "usk-engineering/0.1.0-draft.1","id": "USK-S-REL","revision": "3","status": "proposed","authority": "engineering-intent-only-after-adoption","owner": "universal-setup","layer": "design","depends_on": ["USK-S-SDK","USK-S-MIG","USK-S-TRUST"]}
 ---
 
 # Release trains, exact locks and maintenance
+
+> **2.0 planning:** [Current architecture and precedence](../plan/foundation.md). Earlier 1.x sequencing, first-shell and language choices below are historical. Keep applicable requirements, tests and evidence; this document does not qualify an implementation.
 
 ## Version axes
 Track release SemVer, CMake compatibility version, C ABI, provider SPI, command protocol, bundle schema, plan schema, installed state, journal format, TCK and target profile separately. The current 1.0.0 CMake SDK is a baseline identity, not proof of a stable complete setup platform.
@@ -16,8 +18,8 @@ Track release SemVer, CMake compatibility version, C ABI, provider SPI, command 
 ## Proposed release stages
 Core preview: existing bounded kernel. Lifecycle alpha: qualified local install/update/recovery subset. Application-kit alpha: no-code authoring, CLI/TUI and first native shell. Beta: frozen supported profile with complete lifecycle and different consumers. RC: source/contracts/package scope frozen, only release corrections. Supported 1.x: explicit compatibility, migration and servicing guarantees. Exact future minor allocations require a release decision; do not spend the same version on incompatible meanings.
 
-## Selected 1.1 direction
-The selected development train is Universal Setup 1.1, targeting `1.1.0 — Local Setup Foundation` through Alpha, Beta, RC and supported-release gates.[^OWNER-DECISION-20260922] The release objective is a complete local authoring-to-maintenance product: qualified safety core, local lifecycle, declarative authoring, shared application service, SDK, CLI/machine mode, both TUI modes, first native OEM+ shell, independent recovery, exact distribution inventory and consumer/accessibility qualification.
+## Historical 1.1 direction
+The prior development train was Universal Setup 1.1, targeting `1.1.0 — Local Setup Foundation` through Alpha, Beta, RC and supported-release gates.[^OWNER-DECISION-20260922] The release objective is a complete local authoring-to-maintenance product: qualified safety core, local lifecycle, declarative authoring, shared application service, SDK, CLI/machine mode, both TUI modes, first native OEM+ shell, independent recovery, exact distribution inventory and consumer/accessibility qualification.
 
 This historical selection snapshot did not establish release readiness or allocate an Alpha. The later repository campaign authority permits qualified tagging, configured signing and publication, but it does not establish a signing identity, key custody, publisher trust or qualification of exact candidate bytes. Those substantive obligations remain outstanding under OD-008. If implementation requires a breaking public contract, use an explicit breaking boundary rather than conceal incompatibility under `1.1.0`.
 
