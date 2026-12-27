@@ -675,11 +675,6 @@ int usk_command_execute_v1(
     return dispatched.status;
 }
 
-uint32_t usk_abi_version_v1(void)
-{
-    return ((uint32_t)USK_API_VERSION_MAJOR << 16) | (uint32_t)USK_API_VERSION_MINOR;
-}
-
 void usk_context_destroy_v1(usk_context* context)
 {
     usk_allocator_v1 allocator;

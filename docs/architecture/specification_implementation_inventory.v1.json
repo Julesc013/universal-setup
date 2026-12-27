@@ -742,7 +742,7 @@
         },
         {
           "path": "tests/test_prefab_envelope.py",
-          "sha256": "07f6641200a575382f2a47f9a9949d12dd7bce17d6034c9cafc0fc4c559b40f0"
+          "sha256": "ab54bd722a013cab1420f1a05870ac78648cf94a21f557160a395756ec8cc4c2"
         },
         {
           "path": "tools/product_package_contract_check.py",
@@ -762,7 +762,7 @@
         },
         {
           "path": "tools/usk_prefab_envelope.py",
-          "sha256": "3e75d5b69f43e375d2b07ed864f2aac24306fb08b5374ec1da3c3d5d0d716caf"
+          "sha256": "91e9e4065e7a2e273ad77eaab324c9d408fde86f1902d965775b4dc986a30e3c"
         },
         {
           "path": "tools/usk_bundle_plan.py",
@@ -866,7 +866,7 @@
         },
         {
           "path": "tests/test_prefab_envelope.py",
-          "sha256": "07f6641200a575382f2a47f9a9949d12dd7bce17d6034c9cafc0fc4c559b40f0"
+          "sha256": "ab54bd722a013cab1420f1a05870ac78648cf94a21f557160a395756ec8cc4c2"
         },
         {
           "path": "tools/product_package_contract_check.py",
@@ -882,7 +882,7 @@
         },
         {
           "path": "tools/usk_prefab_envelope.py",
-          "sha256": "3e75d5b69f43e375d2b07ed864f2aac24306fb08b5374ec1da3c3d5d0d716caf"
+          "sha256": "91e9e4065e7a2e273ad77eaab324c9d408fde86f1902d965775b4dc986a30e3c"
         },
         {
           "path": "tools/usk_bundle_plan.py",
@@ -898,7 +898,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "tests/native/usk_bundle_plan_process_probe.py",
@@ -986,7 +986,7 @@
         },
         {
           "path": "tests/test_prefab_envelope.py",
-          "sha256": "07f6641200a575382f2a47f9a9949d12dd7bce17d6034c9cafc0fc4c559b40f0"
+          "sha256": "ab54bd722a013cab1420f1a05870ac78648cf94a21f557160a395756ec8cc4c2"
         },
         {
           "path": "tools/product_package_contract_check.py",
@@ -1006,7 +1006,7 @@
         },
         {
           "path": "tools/usk_prefab_envelope.py",
-          "sha256": "3e75d5b69f43e375d2b07ed864f2aac24306fb08b5374ec1da3c3d5d0d716caf"
+          "sha256": "91e9e4065e7a2e273ad77eaab324c9d408fde86f1902d965775b4dc986a30e3c"
         },
         {
           "path": "tools/usk_bundle_plan.py",
@@ -1022,7 +1022,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "tests/native/usk_bundle_plan_process_probe.py",
@@ -2547,7 +2547,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "apps/cli/usk_machine.cpp",
@@ -3010,7 +3010,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "apps/cli/usk_machine.cpp",
@@ -3473,7 +3473,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "apps/cli/usk_machine.cpp",
@@ -4097,11 +4097,11 @@
       "source_observations": [
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "runtime/setup/kernel/usk_api.c",
-          "sha256": "10dbc97ea63ecc87c84a72463a0b2141622df3e964448d84a4fb58917d36d657"
+          "sha256": "606e9feb2adea168aa6815cd918ebc2c6d6adfb85376408bac84e018f9b484ea"
         },
         {
           "path": "apps/README.md",
@@ -4132,11 +4132,11 @@
       "source_observations": [
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "runtime/setup/kernel/usk_api.c",
-          "sha256": "10dbc97ea63ecc87c84a72463a0b2141622df3e964448d84a4fb58917d36d657"
+          "sha256": "606e9feb2adea168aa6815cd918ebc2c6d6adfb85376408bac84e018f9b484ea"
         },
         {
           "path": "apps/README.md",
@@ -4167,11 +4167,11 @@
       "source_observations": [
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "runtime/setup/kernel/usk_api.c",
-          "sha256": "10dbc97ea63ecc87c84a72463a0b2141622df3e964448d84a4fb58917d36d657"
+          "sha256": "606e9feb2adea168aa6815cd918ebc2c6d6adfb85376408bac84e018f9b484ea"
         },
         {
           "path": "apps/README.md",
@@ -4908,7 +4908,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         }
       ],
       "acceptance_ids": [
@@ -4944,7 +4944,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         }
       ],
       "acceptance_ids": [
@@ -4980,7 +4980,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         }
       ],
       "acceptance_ids": [
@@ -5028,11 +5028,11 @@
         },
         {
           "path": "tests/test_prefab_envelope.py",
-          "sha256": "07f6641200a575382f2a47f9a9949d12dd7bce17d6034c9cafc0fc4c559b40f0"
+          "sha256": "ab54bd722a013cab1420f1a05870ac78648cf94a21f557160a395756ec8cc4c2"
         },
         {
           "path": "tools/usk_prefab_envelope.py",
-          "sha256": "3e75d5b69f43e375d2b07ed864f2aac24306fb08b5374ec1da3c3d5d0d716caf"
+          "sha256": "91e9e4065e7a2e273ad77eaab324c9d408fde86f1902d965775b4dc986a30e3c"
         },
         {
           "path": "apps/cli/usk_product_info.cpp",
@@ -5056,7 +5056,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "tests/native/usk_bundle_plan_process_probe.py",
@@ -5419,7 +5419,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "tests/native/usk_publisher_service_mode_probe.py",
@@ -5931,7 +5931,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "tests/native/usk_publisher_service_mode_probe.py",
@@ -6647,7 +6647,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "runtime/setup/transaction/usk_install_lease.h",
@@ -6930,7 +6930,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "runtime/setup/transaction/usk_install_lease.h",
@@ -8098,7 +8098,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "runtime/setup/transaction/usk_install_lease.h",
@@ -8351,7 +8351,7 @@
         },
         {
           "path": "CMakeLists.txt",
-          "sha256": "93ed135afdd8055f98427a756a36e186c44c059011cd6911f4a5049408f7c3b8"
+          "sha256": "0f514288b458752ba7ecf6b267bfc749b7681edc79b0a17d52bbebb0d656eaff"
         },
         {
           "path": "runtime/setup/transaction/usk_install_lease.h",

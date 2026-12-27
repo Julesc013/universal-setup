@@ -13,7 +13,9 @@ runtime. An embedded manager must also be installable independently.
 ## First changes and next proof
 
 This checkpoint changes the planning target, developer store, renderer rules
-and a private, non-shipping selector test. It does **not** implement the new
+and a private, non-shipping selector test. The [boundary study](architecture/portable_boundary_study.md)
+documents the version-only link split, Windows envelope correction, remaining
+metadata gaps and measured planning workloads. It does **not** implement the new
 builder, change published SDK symbols or resolve historical recovery failures.
 
 1. Freeze comparison cases and measure the five interrupted-repair routes.

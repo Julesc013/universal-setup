@@ -281,6 +281,7 @@ set(USK_CORE_SOURCES
   runtime/setup/audit/usk_audit_repository.cpp
   runtime/setup/evidence/usk_live_evidence.cpp
   runtime/setup/kernel/usk_api.c
+  runtime/setup/kernel/usk_abi_version.c
   runtime/setup/lifecycle/usk_lifecycle.cpp
   runtime/setup/lifecycle/usk_install_restart.cpp
   runtime/setup/lifecycle/usk_maintenance_creator_records_internal.cpp
