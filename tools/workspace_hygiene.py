@@ -251,7 +251,7 @@ def storage_inventory(extra_roots: list[str] | None = None) -> dict[str, Any]:
     # This is accounting input; it never permits output creation or cleanup.
     candidates = [area, CONTROL_ROOT, *retained_storage_roots(area)]
     if os.name == "nt" and os.environ.get("LOCALAPPDATA"):
-        candidates.append(Path(os.environ["LOCALAPPDATA"]) / "FacMan" / "Development" / "repositories" / development_layout.repository_key(CONTROL_ROOT))
+        candidates.append(Path(os.environ["LOCALAPPDATA"]) / "UniversalSetup" / "Development" / "usk-repositories" / development_layout.repository_key(CONTROL_ROOT))
     candidates += [Path(name).expanduser() for name in extra_roots or []]
     roots: list[Path] = []
     for path in sorted(set(candidates), key=lambda value: len(value.parts)):
@@ -654,7 +654,7 @@ def ref_records(base: str, checked_out_branches: set[str] | None = None) -> dict
 def command_paths(args: argparse.Namespace) -> int:
     task_id = development_layout.current_task_id(ROOT)
     payload = {
-        "schema": "facman.development_layout.v1",
+        "schema": "usk.development_layout.v1",
         "source_root": str(ROOT.resolve()),
         "control_source_root": str(CONTROL_ROOT),
         "development_base": str(development_layout.development_base()),
@@ -913,12 +913,12 @@ def command_run(args: argparse.Namespace) -> int:
         cache = run / "cache"
         temporary.mkdir()
         cache.mkdir()
-        env = {**os.environ, "FACMAN_DEV_ROOT": str(base), "FACMAN_TASK_ROOT": str(task),
+        env = {**os.environ, "USK_DEV_ROOT": str(base), "USK_TASK_ROOT": str(task),
                "TMP": str(temporary), "TEMP": str(temporary), "TMPDIR": str(temporary),
                "XDG_CACHE_HOME": str(cache), "PIP_CACHE_DIR": str(cache / "pip"),
                "CMAKE_BUILD_PARALLEL_LEVEL": "2", "PYTHONDONTWRITEBYTECODE": "1"}
         env["MSBUILDDISABLENODEREUSE"] = "1"
-        receipt = {"schema": "facman.resource_job.v1", "command": command, "cwd": str(ROOT), "task_root": str(task),
+        receipt = {"schema": "usk.resource_job.v1", "command": command, "cwd": str(ROOT), "task_root": str(task),
                    "disk_estimate_bytes": args.disk_bytes, "ram_estimate_bytes": args.ram_bytes, "max_bytes": args.max_bytes,
                    "disk_reserve_bytes": args.disk_reserve, "ram_reserve_bytes": args.ram_reserve,
                    "started_at": development_layout.utc_now(), "state": "starting", "volume_free_before": volumes,
@@ -1095,7 +1095,7 @@ def command_doctor(args: argparse.Namespace) -> int:
     if any(not record["release_tag"] for record in refs["tags"]):
         violations.append("nonrelease_tags_present")
     payload = {
-        "schema": "facman.workspace_hygiene_report.v1",
+        "schema": "usk.workspace_hygiene_report.v1",
         "result": "pass" if not violations else "fail",
         "violations": violations,
         "task_roots": roots,
@@ -1156,7 +1156,7 @@ def command_clean(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {
-                "schema": "facman.workspace_hygiene_cleanup.v1",
+                "schema": "usk.workspace_hygiene_cleanup.v1",
                 "mode": "apply" if args.apply else "plan",
                 "candidates": candidates,
             },
@@ -1188,7 +1188,7 @@ def command_worktrees(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {
-                "schema": "facman.workspace_hygiene_worktrees.v1",
+                "schema": "usk.workspace_hygiene_worktrees.v1",
                 "mode": "apply" if args.apply else "plan",
                 "fallback_base": args.base,
                 "worktrees": records,
@@ -1257,7 +1257,7 @@ def admitted_worktree_add(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {
-                "schema": "facman.workspace_hygiene_worktree_add.v1",
+                "schema": "usk.workspace_hygiene_worktree_add.v1",
                 "branch": branch,
                 "start": start_ref,
                 "declared_target": target_ref,
@@ -1305,7 +1305,7 @@ def command_worktree_register(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {
-                "schema": "facman.workspace_hygiene_worktree_register.v1",
+                "schema": "usk.workspace_hygiene_worktree_register.v1",
                 "branch": branch,
                 "declared_target": target_ref,
                 "head": observed["head"],
@@ -1420,7 +1420,7 @@ def command_legacy_clean(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {
-                "schema": "facman.workspace_hygiene_legacy_cleanup.v1",
+                "schema": "usk.workspace_hygiene_legacy_cleanup.v1",
                 "mode": "apply" if args.apply else "plan",
                 "acknowledged_unowned": args.acknowledge_unowned,
                 "result": "pass" if not errors else "partial",
@@ -1496,7 +1496,7 @@ def command_legacy_prune(args: argparse.Namespace) -> int:
         records.append(record)
     removable = [record for record in records if not record["preserved"]]
     payload = {
-        "schema": "facman.workspace_hygiene_legacy_prune.v1",
+        "schema": "usk.workspace_hygiene_legacy_prune.v1",
         "mode": "apply" if args.apply else "plan",
         "result": "pass" if not errors else "partial",
         "root": str(root),

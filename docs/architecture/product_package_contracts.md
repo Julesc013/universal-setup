@@ -21,3 +21,12 @@ The neutral provider-local fixture uses `org.example.fixture`, a `core`
 component, `bin/fixture`, `share/message.txt`, and a single optional
 `1.0.0` to `1.1.0` migration. Passing this fixture qualifies only these
 contracts as `fixture-qualified`; it grants no product or mutation authority.
+
+## Windows v1 envelope compatibility
+
+The generic version field is bounded in characters. The Windows x64 v1
+product reader additionally requires 1–128 UTF-8 bytes. Both sidecar and
+carrier builders and inspectors enforce that narrower profile. If previously
+authored media fail this check, retain the original artifacts and choose a
+compatible version in a new build. Never truncate identity. This does not
+change the generic schema or grant installation authority.

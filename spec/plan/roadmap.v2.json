@@ -1,0 +1,1245 @@
+{
+  "schema": "usk.spec.roadmap/2",
+  "target": "2.0.0",
+  "stage": "planning",
+  "authority": false,
+  "work": {
+    "01": {
+      "stage": "Reset",
+      "title": "Adopt the explicit 2.x boundary",
+      "needs": [],
+      "exit": "Record which version axes break, replace the selection, freeze v1 readers and negative fixtures, archive old release claims, publish a supersession map.",
+      "negative": "No redefinition of a v1 ID. A later 1.x fix must stay additive."
+    },
+    "02": {
+      "stage": "Reset",
+      "title": "Remove product-specific authority",
+      "needs": [
+        "01"
+      ],
+      "exit": "Replace the verifier and pin checks with neutral inventory contracts and synthetic inputs. Move product formats, eligibility, proof pins and integration jobs downstream.",
+      "negative": "Clean build and test outside all consumer trees, without their environment variables. Preserve evidence and refuse foreign workspaces."
+    },
+    "03": {
+      "stage": "Reset",
+      "title": "Split targets and update validators",
+      "needs": [
+        "01"
+      ],
+      "exit": "Build a pure library, hosted client, reference runtime, host tools and shell targets. Change structure, language, SDK and CI rules together.",
+      "negative": "A portable target importing a GUI, privileged worker or unselected toolkit fails. A declared adapter passes."
+    },
+    "04": {
+      "stage": "Reset",
+      "title": "Freeze the comparison corpus",
+      "needs": [
+        "01"
+      ],
+      "exit": "Capture v1 outcome, negative tests, failure histories, package and state fixtures, benchmark workloads, host and binary identities. Separate equal results from approved semantic changes.",
+      "negative": "Interrupted repair remains red until measured on the real request path. Tests cannot be silently skipped during replacement."
+    },
+    "05": {
+      "stage": "Preview A",
+      "title": "Small C90 subset, hosted alternatives and ABI probes",
+      "needs": [
+        "03",
+        "04"
+      ],
+      "exit": "Checked sizes, views, bounded allocation, result ownership, value encoding and resource accounting; no-OS C90 build and two data models. Declare calling conventions and symbol exports. Compare implementation cost per profile. Demonstrate the minimal subset without imposing its language on the whole stack.",
+      "negative": "Allocation failure at every site, bad widths, overflow, shortened record and mismatched allocator are tested. Reject unsupported platforms at configure time."
+    },
+    "06": {
+      "stage": "Preview A",
+      "title": "Canonical models and codecs",
+      "needs": [
+        "02",
+        "05"
+      ],
+      "exit": "Version product, target, owner, catalog, evidence, state and journal separately. Share validation and component solving across tools and clients.",
+      "negative": "Duplicate keys, invalid Unicode, wrong target, critical extensions, metadata loss or incompatible limits fail precisely. Test 128/130 bytes and 4096/4097 boundaries."
+    },
+    "07": {
+      "stage": "Preview A",
+      "title": "Observe, resolve and explain",
+      "needs": [
+        "06"
+      ],
+      "exit": "Deterministic matching per instance, component and scope; reasoned eligibility, conflict, preservation and cost plan. Refuse ambiguous ownership.",
+      "negative": "Unknown or foreign copy is never adopted on a name match. Check two users, parallel installs and a missing owner."
+    },
+    "08": {
+      "stage": "Preview A",
+      "title": "Session protocol and snapshot",
+      "needs": [
+        "07"
+      ],
+      "exit": "Owned result, opaque handles, one serialized session, explicit release, bounded events, stale review, request IDs, protocol negotiation and reconnect over an inert backend.",
+      "negative": "Duplicate ID with different content conflicts. Progress may coalesce; outcome and authorization events are replayable."
+    },
+    "09": {
+      "stage": "Preview A",
+      "title": "Native shell kits and semantic bindings",
+      "needs": [
+        "08"
+      ],
+      "exit": "Bind stable questions, choices, disclosures and message arguments to independently authored native resources. Compare stock, edited and custom kits with hard constraints and soft variants. Explain rejected paths and missing dependencies. Generate bindings, not an obligatory widget tree.",
+      "negative": "Reject missing owner, warning, impact or required role. Optional branding falls back. No global style-to-OS mapping or load of an incompatible module. A renderer assertion is not authorization."
+    },
+    "10": {
+      "stage": "Preview A",
+      "title": "First user journey without effects",
+      "needs": [
+        "08",
+        "09"
+      ],
+      "exit": "One independent payload produces equivalent proposed actions in machine, human CLI, linear and two distinct native layouts. Change a component, replan and compare stale-review refusal. An independently authored reader uses the same transcript.",
+      "negative": "Preview has no executor. No terminal prompt or implicit acceptance in machine mode. Legacy canary is read-only."
+    },
+    "11": {
+      "stage": "Preview B",
+      "title": "Build and verify finished bytes",
+      "needs": [
+        "06"
+      ],
+      "exit": "One source definition; stage once; exact selection, deterministic local output, output-specific losses and signed bytes recorded separately. Load an existing artifact by verified description. From a supplied MSI, produce a draft channel manifest without USK, rebuilding or invoking the installer.",
+      "negative": "Check executable bits, case and normalization collisions, optional payload isolation and unsupported dependencies before emitting a deliverable."
+    },
+    "12": {
+      "stage": "Preview B",
+      "title": "File and resource providers",
+      "needs": [
+        "05",
+        "06"
+      ],
+      "exit": "Expose capability descriptors, identity-preserving opens, bounded streams, short I/O, typed metadata, interruption and durable checkpoints. Qualify local Windows storage separately.",
+      "negative": "No invented atomicity. Unsupported links, weak identity or missing space produce a different reviewed plan or refusal."
+    },
+    "13": {
+      "stage": "Preview B",
+      "title": "Journal, single writer and executor",
+      "needs": [
+        "07",
+        "12"
+      ],
+      "exit": "Per-instance and resource reservations, ordered locks, fresh observation after acquisition, fenced workers, durable intent, evidence and reconciled outcomes in a disposable environment.",
+      "negative": "Competing client, stale lease, lost reply, restart and full disk leave recoverable evidence. No blind retry."
+    },
+    "14": {
+      "stage": "Preview B",
+      "title": "Recovery and provisioning decision",
+      "needs": [
+        "04",
+        "08",
+        "13"
+      ],
+      "exit": "Classify all five prior recovery paths as fixed with new evidence or explicitly excluded and unreachable. Demonstrate ordinary user provisioning without reserved lab infrastructure. Independent recovery works with broken UI and no original application. Preserve and separately investigate the registered-machine failure and five recovery step failures in run 52125136155; validate against receipts, not just wrapper messages.",
+      "negative": "Exercise both traced and release configurations; old requests keep the original 120 s test. Distinguish client disconnect from terminal state. Scope exclusions never waive branch gates."
+    },
+    "15": {
+      "stage": "Preview B",
+      "title": "Host authority and trust",
+      "needs": [
+        "06",
+        "12"
+      ],
+      "exit": "Bounded provider registry, no arbitrary plugins in workers, role separation, publisher verification, offline freshness and downgrade policy. Distinct per-user and protected profiles.",
+      "negative": "Missing trust, stale metadata or privilege mismatch is explicit. No fallback to weaker authority. Test absence of framework and network."
+    },
+    "16": {
+      "stage": "Alpha A",
+      "title": "Install, verify, Doctor, repair and remove",
+      "needs": [
+        "10",
+        "11",
+        "14",
+        "15"
+      ],
+      "exit": "A neutral V1 installs from a stock EXE, runs without a setup SDK, records every owned effect, repairs damaged bytes and removes only owned resources.",
+      "negative": "Damage an owned file, add an unrelated file and modify user settings. Preserve both user and foreign content. Repeat after power/process interruptions."
+    },
+    "17": {
+      "stage": "Alpha B",
+      "title": "Lifecycle and generation changes",
+      "needs": [
+        "16"
+      ],
+      "exit": "V1 to V2, component modification, supported downgrade, move, retained generations, launch leases, rollback and collection by reference. Recovery is independent.",
+      "negative": "No rollback across incompatible user schemas. Cross-volume copy and cutover never discard the last valid copy without a verified successor."
+    },
+    "18": {
+      "stage": "Alpha B",
+      "title": "Retire or isolate v1",
+      "needs": [
+        "14",
+        "17"
+      ],
+      "exit": "Use a read-only v1 diagnostic, explicit import or export where proved, and intact old recovery media. Stop old writers observing v2 as fresh. Cut over one qualified writer at a time.",
+      "negative": "Test old/new reader and writer, interrupted conversion, unsupported state, downgrade refusal, missing owner and restore rehearsal."
+    },
+    "19": {
+      "stage": "Alpha C",
+      "title": "SDK delivery and integration",
+      "needs": [
+        "08",
+        "11",
+        "16"
+      ],
+      "exit": "Source-only build, relocated static/shared package, child process and existing-app launcher examples from a clean external directory. Build a custom shell using public APIs only.",
+      "negative": "Use two compilers where admitted. Check loaded library closure, ABI mismatch, allocator pairing and mixed client versions. No dependency on a consumer checkout."
+    },
+    "20": {
+      "stage": "Alpha C",
+      "title": "Stock CLI, machine and terminal kit",
+      "needs": [
+        "10",
+        "16",
+        "17"
+      ],
+      "exit": "Human help and dry review, non-interactive response files, line mode and full-screen interaction, structured events, stable exits and stream discipline.",
+      "negative": "Test redirects, pipe close, tiny window, resize, interruption, terminal restoration, screen reader and language expansion. No color-only meaning."
+    },
+    "21": {
+      "stage": "Alpha C",
+      "title": "Stock GUI and independent fallback",
+      "needs": [
+        "09",
+        "16",
+        "17"
+      ],
+      "exit": "Native Win32 reference shell over the same session, keyboard and access keys, DPI, focus, announcements, localization, scaling, and recovery when the shell is missing. Ship prebuilt and editable kit paths. Rebuild outside the IDE; change resources without editing generated output or the executor.",
+      "negative": "Two style packs and one custom shell normalize to identical decisions. Human and assistive technology acceptance is separate from automation."
+    },
+    "22": {
+      "stage": "Alpha D",
+      "title": "Second owner and cross-method refusal",
+      "needs": [
+        "07",
+        "11",
+        "16"
+      ],
+      "exit": "One portable output and one real Windows Installer package plus validated WinGet manifest for a restricted subset. Verify native identity and service through owner, including removal from another entry point. Prove discovery, validation and uninstall against that existing package in an isolated native environment.",
+      "negative": "Native controls stay native. Reject an in-place scope change, overlapping ownership or an unqualified handover. Distribution tests need no public submission."
+    },
+    "23": {
+      "stage": "Alpha D",
+      "title": "Portability and workload gates",
+      "needs": [
+        "05",
+        "12",
+        "16",
+        "19"
+      ],
+      "exit": "Read-only canary independent of the Windows implementation; collect target toolchain, loader, memory, time and disk budgets; run malformed and large corpora, fault models and concurrency.",
+      "negative": "A build-only port is never promoted to executable support. Compare long paths, many tiny files, one huge file, repair and recovery distributions."
+    },
+    "24": {
+      "stage": "Alpha D",
+      "title": "Consumer independence and external trials",
+      "needs": [
+        "02",
+        "17",
+        "19",
+        "20",
+        "21",
+        "22"
+      ],
+      "exit": "Neutral no-code application, embedded management host with independent self-setup, and a prebuilt native package. Third-party project trials use public SDK only; external pins stay external.",
+      "negative": "No new consumer semantics upstream. Fresh reviewer can reproduce using published instructions, with preserved user data after uninstall."
+    },
+    "25": {
+      "stage": "Beta",
+      "title": "Freeze profile and prove closure",
+      "needs": [
+        "18",
+        "23",
+        "24"
+      ],
+      "exit": "Every mandatory 2.0 row has a named test, independent oracle, measured result and owner. Freeze supported profiles, capability matrix, UI strings, metrics and compatibility obligations.",
+      "negative": "No red or missing gate for shipped features. Unqualified routes absent from the product or explicitly blocked. Reset affected evidence after a change."
+    },
+    "26": {
+      "stage": "RC",
+      "title": "Rehearse servicing and distribution",
+      "needs": [
+        "25"
+      ],
+      "exit": "Exact artifacts, licenses, dependency and component inventory, reproducible unsigned stages, verified signatures and offline media. Rehearse upgrade, interrupted recovery, withdrawal and support response.",
+      "negative": "A changed byte or provider closure invalidates affected evidence. Human usability and accessibility signoff on the exact candidate."
+    },
+    "27": {
+      "stage": "2.0.0",
+      "title": "Release the admitted local product",
+      "needs": [
+        "26"
+      ],
+      "exit": "Publish only accepted artifacts, support matrix, lifecycle guide, migration routes and reproducible examples. Assign maintainers and issue handling.",
+      "negative": "Version is a proposal until the release decision. No untested target inferred from a compiler, SDK or package format."
+    },
+    "28": {
+      "stage": "2.0.x",
+      "title": "Maintain the declared profile",
+      "needs": [
+        "27"
+      ],
+      "exit": "Compatible fixes, dependency and documentation updates and regression corpus. Re-run affected paths and consumer tests.",
+      "negative": "New mandatory behavior or an incompatible format requires an explicit new version decision."
+    },
+    "29": {
+      "stage": "2.1 candidate",
+      "title": "Windows distribution",
+      "needs": [
+        "27"
+      ],
+      "exit": "MSIX, more MSI and WinGet routes, machine broker and owner-aware migrations. Optional WinUI or WinForms renderer by runtime floor.",
+      "negative": "Every directed migration pair requires its own preservation, ownership and compensation proof."
+    },
+    "30": {
+      "stage": "2.2 candidate",
+      "title": "Linux distribution",
+      "needs": [
+        "27"
+      ],
+      "exit": "One named distro first, DEB or RPM, then separate distro and Flatpak profiles. GTK and Qt are independent adapters. Headless first. Keep APT and pacman repository work, graphical sessions and optional clients separate.",
+      "negative": "Check package database, user or system scope, desktop integration, sandbox data and native manager upgrades."
+    },
+    "31": {
+      "stage": "2.3 candidate",
+      "title": "macOS distribution",
+      "needs": [
+        "27"
+      ],
+      "exit": "AppKit, signed app and DMG, Installer PKG where needed. Optional SwiftUI and Homebrew adapters after ownership rules.",
+      "negative": "Test native signature continuity, relocations, receipt limits, uninstall policy, data and architecture."
+    },
+    "32": {
+      "stage": "2.4 candidate",
+      "title": "Acquisition, channels and source builds",
+      "needs": [
+        "27"
+      ],
+      "exit": "Verified catalogs, offline mirrors, resume, proxy, expiration and key rotation. Treat recipe execution as a separately trusted build product.",
+      "negative": "No cache confers install authority. No downloaded code into privileged workers. A source build produces new identified bytes."
+    },
+    "33": {
+      "stage": "2.5 candidate",
+      "title": "Advanced SDK and enterprise",
+      "needs": [
+        "27",
+        "32"
+      ],
+      "exit": "Versioned extension service, bindings, response files, prerequisite graph, detection, reboot and continuation, fleet reports and managed policy.",
+      "negative": "No implicit reboot, scope change or action when user or enterprise choices conflict. Keep a local offline path."
+    },
+    "34": {
+      "stage": "2.6 candidate",
+      "title": "Designer once stable",
+      "needs": [
+        "27",
+        "30"
+      ],
+      "exit": "Round-trip existing documents, preserve unknown optional data, native previews, diff review and CI-equivalent builds. No designer project lock-in. Edit product inputs and launch native designers; no universal native form round-trip promise.",
+      "negative": "At least two independent shell families and third-party authors demonstrate the builder without the designer first."
+    },
+    "35": {
+      "stage": "2.x research",
+      "title": "Legacy and specialist profiles",
+      "needs": [
+        "10"
+      ],
+      "exit": "Solaris IPS and SVR4, BSD, AIX, historic Windows, DOS, classic Mac, OS X and mainframe records. Admit one evidence tier at a time.",
+      "negative": "Accept a limited reader or media generator. No fallback that silently weakens trust, text fidelity or recovery."
+    }
+  },
+  "decisions": {
+    "OD-001": "Keep strong candidate isolated. Build an ordinary per-user profile with disclosed, narrower guarantees.",
+    "OD-002": "Windows NT x64, local NTFS, stock Win32 first. Name exact supported builds only after qualification.",
+    "OD-003": "New major boundary; explicit negotiation, state protection and migration.",
+    "OD-004": "Bind signing provider, evidence age, offline expiry and revalidation policy to profile.",
+    "OD-005": "Optional build tooling stays optional. No runtime dependence.",
+    "OD-006": "Separate disposable execution records, machine observations and human experience acceptance.",
+    "OD-007": "Benchmark comparable workloads and publish limits before the Beta selection.",
+    "OD-008": "2.0 planning proposal only. Production keys, release bytes and authorization remain separate decisions."
+  },
+  "prior_tasks": {
+    "USK-WU-001": [
+      "01"
+    ],
+    "USK-WU-002": [
+      "04"
+    ],
+    "USK-WU-003": [
+      "03"
+    ],
+    "USK-WU-004": [
+      "15"
+    ],
+    "USK-WU-005": [
+      "12"
+    ],
+    "USK-WU-006": [
+      "14"
+    ],
+    "USK-WU-007": [
+      "13"
+    ],
+    "USK-WU-008": [
+      "14"
+    ],
+    "USK-WU-009": [
+      "17"
+    ],
+    "USK-WU-010": [
+      "06"
+    ],
+    "USK-WU-011": [
+      "16"
+    ],
+    "USK-WU-012": [
+      "11"
+    ],
+    "USK-WU-013": [
+      "20"
+    ],
+    "USK-WU-014": [
+      "16"
+    ],
+    "USK-WU-015": [
+      "08"
+    ],
+    "USK-WU-016": [
+      "09"
+    ],
+    "USK-WU-017": [
+      "20"
+    ],
+    "USK-WU-018": [
+      "21"
+    ],
+    "USK-WU-019": [
+      "16"
+    ],
+    "USK-WU-020": [
+      "15"
+    ],
+    "USK-WU-021": [
+      "24"
+    ],
+    "USK-WU-022": [
+      "33"
+    ],
+    "USK-WU-023": [
+      "22"
+    ],
+    "USK-WU-024": [
+      "15"
+    ],
+    "USK-WU-025": [
+      "32"
+    ],
+    "USK-WU-026": [
+      "30",
+      "31"
+    ],
+    "USK-WU-027": [
+      "23"
+    ],
+    "USK-WU-028": [
+      "19"
+    ],
+    "USK-WU-029": [
+      "26"
+    ],
+    "USK-WU-030": [
+      "23"
+    ],
+    "USK-WU-031": [
+      "25"
+    ],
+    "USK-WU-032": [
+      "27"
+    ],
+    "USK-WU-033": [
+      "28"
+    ]
+  },
+  "requirements": {
+    "USK-R-ADOPT-001": {
+      "scope": "Gate",
+      "work": "04"
+    },
+    "USK-R-ADOPT-002": {
+      "scope": "Gate",
+      "work": "04"
+    },
+    "USK-R-AGENT-001": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-AGENT-002": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-AGENT-003": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-AIDE-001": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-AIDE-002": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-AIDE-003": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-API-001": {
+      "scope": "Gate",
+      "work": "08"
+    },
+    "USK-R-API-002": {
+      "scope": "Gate",
+      "work": "08"
+    },
+    "USK-R-API-003": {
+      "scope": "Gate",
+      "work": "18"
+    },
+    "USK-R-ARCHIVE-001": {
+      "scope": "Gate",
+      "work": "12"
+    },
+    "USK-R-ARCHIVE-002": {
+      "scope": "Gate",
+      "work": "12"
+    },
+    "USK-R-ARCHIVE-003": {
+      "scope": "Gate",
+      "work": "11"
+    },
+    "USK-R-AUTH-001": {
+      "scope": "Gate",
+      "work": "01"
+    },
+    "USK-R-AUTH-002": {
+      "scope": "Gate",
+      "work": "06"
+    },
+    "USK-R-AUTH-003": {
+      "scope": "Gate",
+      "work": "01"
+    },
+    "USK-R-AUTHOR-001": {
+      "scope": "Gate",
+      "work": "11"
+    },
+    "USK-R-AUTHOR-002": {
+      "scope": "Gate",
+      "work": "11"
+    },
+    "USK-R-AUTHOR-003": {
+      "scope": "Gate",
+      "work": "11"
+    },
+    "USK-R-BROKER-001": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-BROKER-002": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-BROKER-003": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-BUNDLE-001": {
+      "scope": "Gate",
+      "work": "06"
+    },
+    "USK-R-BUNDLE-002": {
+      "scope": "Gate",
+      "work": "11"
+    },
+    "USK-R-BUNDLE-003": {
+      "scope": "Gate",
+      "work": "06"
+    },
+    "USK-R-CACHE-001": {
+      "scope": "Later",
+      "work": "32"
+    },
+    "USK-R-CACHE-002": {
+      "scope": "Later",
+      "work": "32"
+    },
+    "USK-R-CACHE-003": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-CAPS-001": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-CAPS-002": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-CAPS-003": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-CLI-001": {
+      "scope": "Gate",
+      "work": "20"
+    },
+    "USK-R-CLI-002": {
+      "scope": "Gate",
+      "work": "20"
+    },
+    "USK-R-CLI-003": {
+      "scope": "Gate",
+      "work": "20"
+    },
+    "USK-R-CONSUMER-001": {
+      "scope": "Gate",
+      "work": "24"
+    },
+    "USK-R-CONSUMER-002": {
+      "scope": "Gate",
+      "work": "02"
+    },
+    "USK-R-CONSUMER-003": {
+      "scope": "Gate",
+      "work": "24"
+    },
+    "USK-R-CONTEXT-001": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-CONTEXT-002": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-CONTEXT-003": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-ENT-001": {
+      "scope": "Later",
+      "work": "33"
+    },
+    "USK-R-ENT-002": {
+      "scope": "Later",
+      "work": "33"
+    },
+    "USK-R-ENT-003": {
+      "scope": "Gate",
+      "work": "16"
+    },
+    "USK-R-ENT-004": {
+      "scope": "Gate",
+      "work": "20"
+    },
+    "USK-R-FAULT-001": {
+      "scope": "Gate",
+      "work": "23"
+    },
+    "USK-R-FAULT-002": {
+      "scope": "Gate",
+      "work": "23"
+    },
+    "USK-R-FAULT-003": {
+      "scope": "Gate",
+      "work": "23"
+    },
+    "USK-R-GEN-001": {
+      "scope": "Gate",
+      "work": "17"
+    },
+    "USK-R-GEN-002": {
+      "scope": "Gate",
+      "work": "17"
+    },
+    "USK-R-GEN-003": {
+      "scope": "Gate",
+      "work": "17"
+    },
+    "USK-R-GUI-001": {
+      "scope": "Gate",
+      "work": "21"
+    },
+    "USK-R-GUI-002": {
+      "scope": "Gate",
+      "work": "21"
+    },
+    "USK-R-GUI-003": {
+      "scope": "Gate",
+      "work": "21"
+    },
+    "USK-R-HOST-001": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-HOST-002": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-HOST-003": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-ID-001": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-ID-002": {
+      "scope": "Gate",
+      "work": "06"
+    },
+    "USK-R-ID-003": {
+      "scope": "Gate",
+      "work": "06"
+    },
+    "USK-R-IMPACT-001": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-IMPACT-002": {
+      "scope": "Engineering",
+      "work": "03"
+    },
+    "USK-R-LEASE-001": {
+      "scope": "Gate",
+      "work": "13"
+    },
+    "USK-R-LEASE-002": {
+      "scope": "Gate",
+      "work": "13"
+    },
+    "USK-R-LEASE-003": {
+      "scope": "Gate",
+      "work": "13"
+    },
+    "USK-R-MAINT-001": {
+      "scope": "Engineering",
+      "work": "01"
+    },
+    "USK-R-MAINT-002": {
+      "scope": "Engineering",
+      "work": "01"
+    },
+    "USK-R-MIG-001": {
+      "scope": "Gate",
+      "work": "18"
+    },
+    "USK-R-MIG-002": {
+      "scope": "Gate",
+      "work": "18"
+    },
+    "USK-R-MIG-003": {
+      "scope": "Gate",
+      "work": "18"
+    },
+    "USK-R-MODULES-001": {
+      "scope": "Gate",
+      "work": "03"
+    },
+    "USK-R-MODULES-002": {
+      "scope": "Gate",
+      "work": "03"
+    },
+    "USK-R-MODULES-003": {
+      "scope": "Gate",
+      "work": "03"
+    },
+    "USK-R-OKF-001": {
+      "scope": "Engineering",
+      "work": "01"
+    },
+    "USK-R-OKF-002": {
+      "scope": "Engineering",
+      "work": "01"
+    },
+    "USK-R-OKF-003": {
+      "scope": "Engineering",
+      "work": "01"
+    },
+    "USK-R-OPS-001": {
+      "scope": "Gate",
+      "work": "16"
+    },
+    "USK-R-OPS-002": {
+      "scope": "Gate",
+      "work": "16"
+    },
+    "USK-R-OPS-003": {
+      "scope": "Gate",
+      "work": "17"
+    },
+    "USK-R-OWN-001": {
+      "scope": "Gate",
+      "work": "16"
+    },
+    "USK-R-OWN-002": {
+      "scope": "Gate",
+      "work": "16"
+    },
+    "USK-R-OWN-003": {
+      "scope": "Gate",
+      "work": "22"
+    },
+    "USK-R-OWN-004": {
+      "scope": "Gate",
+      "work": "16"
+    },
+    "USK-R-PLAN-001": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-PLAN-002": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-PLAN-003": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-PLAT-001": {
+      "scope": "Gate",
+      "work": "16"
+    },
+    "USK-R-PLAT-002": {
+      "scope": "Gate",
+      "work": "12"
+    },
+    "USK-R-PLAT-003": {
+      "scope": "Gate",
+      "work": "22"
+    },
+    "USK-R-POLICY-001": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-POLICY-002": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-POLICY-003": {
+      "scope": "Gate",
+      "work": "07"
+    },
+    "USK-R-PORT-001": {
+      "scope": "Gate",
+      "work": "23"
+    },
+    "USK-R-PORT-002": {
+      "scope": "Gate",
+      "work": "23"
+    },
+    "USK-R-PORT-003": {
+      "scope": "Gate",
+      "work": "23"
+    },
+    "USK-R-PREFAB-001": {
+      "scope": "Gate",
+      "work": "11"
+    },
+    "USK-R-PREFAB-002": {
+      "scope": "Gate",
+      "work": "11"
+    },
+    "USK-R-PREFAB-003": {
+      "scope": "Gate",
+      "work": "11"
+    },
+    "USK-R-PRESENT-001": {
+      "scope": "Gate",
+      "work": "09"
+    },
+    "USK-R-PRESENT-002": {
+      "scope": "Gate",
+      "work": "09"
+    },
+    "USK-R-PRESENT-003": {
+      "scope": "Gate",
+      "work": "09"
+    },
+    "USK-R-PUB-001": {
+      "scope": "Gate",
+      "work": "13"
+    },
+    "USK-R-PUB-002": {
+      "scope": "Gate",
+      "work": "14"
+    },
+    "USK-R-PUB-003": {
+      "scope": "Gate",
+      "work": "14"
+    },
+    "USK-R-REC-001": {
+      "scope": "Gate",
+      "work": "14"
+    },
+    "USK-R-REC-002": {
+      "scope": "Gate",
+      "work": "14"
+    },
+    "USK-R-REC-003": {
+      "scope": "Gate",
+      "work": "14"
+    },
+    "USK-R-REL-001": {
+      "scope": "Gate",
+      "work": "26"
+    },
+    "USK-R-REL-002": {
+      "scope": "Gate",
+      "work": "26"
+    },
+    "USK-R-REL-003": {
+      "scope": "Gate",
+      "work": "27"
+    },
+    "USK-R-ROADMAP-001": {
+      "scope": "Engineering",
+      "work": "01"
+    },
+    "USK-R-ROADMAP-002": {
+      "scope": "Engineering",
+      "work": "02"
+    },
+    "USK-R-SDK-001": {
+      "scope": "Gate",
+      "work": "19"
+    },
+    "USK-R-SDK-002": {
+      "scope": "Gate",
+      "work": "19"
+    },
+    "USK-R-SDK-003": {
+      "scope": "Gate",
+      "work": "19"
+    },
+    "USK-R-STREAM-001": {
+      "scope": "Gate",
+      "work": "12"
+    },
+    "USK-R-STREAM-002": {
+      "scope": "Gate",
+      "work": "12"
+    },
+    "USK-R-STREAM-003": {
+      "scope": "Gate",
+      "work": "12"
+    },
+    "USK-R-SUPPLY-001": {
+      "scope": "Gate",
+      "work": "26"
+    },
+    "USK-R-SUPPLY-002": {
+      "scope": "Gate",
+      "work": "26"
+    },
+    "USK-R-SUPPLY-003": {
+      "scope": "Gate",
+      "work": "26"
+    },
+    "USK-R-TEST-001": {
+      "scope": "Gate",
+      "work": "25"
+    },
+    "USK-R-TEST-002": {
+      "scope": "Gate",
+      "work": "25"
+    },
+    "USK-R-TEST-003": {
+      "scope": "Gate",
+      "work": "21"
+    },
+    "USK-R-THREAT-001": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-THREAT-002": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-THREAT-003": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-TRUST-001": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-TRUST-002": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-TRUST-003": {
+      "scope": "Gate",
+      "work": "15"
+    },
+    "USK-R-TXN-001": {
+      "scope": "Gate",
+      "work": "13"
+    },
+    "USK-R-TXN-002": {
+      "scope": "Gate",
+      "work": "13"
+    },
+    "USK-R-TXN-003": {
+      "scope": "Gate",
+      "work": "13"
+    },
+    "USK-R-ULK-001": {
+      "scope": "Gate",
+      "work": "02"
+    },
+    "USK-R-ULK-002": {
+      "scope": "Gate",
+      "work": "17"
+    },
+    "USK-R-VISION-001": {
+      "scope": "Gate",
+      "work": "24"
+    },
+    "USK-R-VISION-002": {
+      "scope": "Gate",
+      "work": "24"
+    },
+    "USK-R-VISION-003": {
+      "scope": "Gate",
+      "work": "24"
+    },
+    "USK-R-WIRE-001": {
+      "scope": "Gate",
+      "work": "08"
+    },
+    "USK-R-WIRE-002": {
+      "scope": "Gate",
+      "work": "08"
+    },
+    "USK-R-WIRE-003": {
+      "scope": "Gate",
+      "work": "08"
+    },
+    "USK-R-WORK-001": {
+      "scope": "Engineering",
+      "work": "01"
+    },
+    "USK-R-WORK-002": {
+      "scope": "Engineering",
+      "work": "01"
+    },
+    "USK-R-WORK-003": {
+      "scope": "Engineering",
+      "work": "01"
+    }
+  },
+  "designs": {
+    "V2-01": {
+      "work": "02",
+      "obligation": "No named product needed",
+      "oracle": "Use a checkout outside product roots, neutral environment and fake unrelated store markers. Build, package and test without touching the other store; inspect compiled inputs and manifests."
+    },
+    "V2-02": {
+      "work": "03",
+      "obligation": "Dependency budget",
+      "oracle": "Link version query, planner and CLI separately; reject platform imports in portable archives, C++ runtime in the declared C-only core and privileged symbols in a shell."
+    },
+    "V2-03": {
+      "work": "05",
+      "obligation": "C90 real portability",
+      "oracle": "Strict two-compiler check, old compiler canary, cross-width golden vectors including greater than 4 GiB and offsets near limb carry; no dependence on standard extensions in core."
+    },
+    "V2-04": {
+      "work": "06",
+      "obligation": "One data meaning",
+      "oracle": "Author, native reader, process reader, compiler and installed client agree on duplicates after escape decoding, UTF-8 byte budgets, preserved raw names and unknown required fields."
+    },
+    "V2-05": {
+      "work": "07",
+      "obligation": "Multiple valid installations",
+      "oracle": "Machine and user copies, stable and preview channel, portable tree with matching name. Reversing discovery order cannot change the proposal. No location-only ownership."
+    },
+    "V2-06": {
+      "work": "08",
+      "obligation": "A skin is not consent",
+      "oracle": "Replay a stale proposal against a new owner or plan. The protected executor rechecks effects independently even when a custom client lies. Remote disconnection never implies rollback."
+    },
+    "V2-07": {
+      "work": "09",
+      "obligation": "Deterministic profile resolution",
+      "oracle": "Unify two equally ranked profiles with conflicting values: fail compilation. A missing optional artwork file falls back; a missing essential disclosure blocks acceptance."
+    },
+    "V2-08": {
+      "work": "09",
+      "obligation": "Plan equivalence across layout",
+      "oracle": "Change text, locale, toolkit and optional page grouping. Compare canonical reviewed effects, owner, disclosure set, choices and end state. A changed option creates a new review."
+    },
+    "V2-09": {
+      "work": "10",
+      "obligation": "Explicit surface wins",
+      "oracle": "An explicit unavailable GTK request returns an actionable status, never an automatic Qt launch. Redirection in automatic mode cannot open a GUI. A required unattended answer cannot be guessed."
+    },
+    "V2-10": {
+      "work": "11",
+      "obligation": "Validate output before publication",
+      "oracle": "Compare actual artifact identity, role, scope, declared metadata and dependency closure. A profile that cannot represent an executable bit, uninstall or requested shortcut must report that loss."
+    },
+    "V2-11": {
+      "work": "12",
+      "obligation": "Volume guarantees",
+      "oracle": "Change from supported local volume to incompatible media between review and commit. No automatic substitution and no effect under an invalid receipt."
+    },
+    "V2-12": {
+      "work": "14",
+      "obligation": "Recovery independent of current app",
+      "oracle": "Remove GUI and original installer; interrupt a maintenance request at each durable boundary; query by operation identity from independent media and reconcile on disk."
+    },
+    "V2-13": {
+      "work": "15",
+      "obligation": "No unreviewed extension authority",
+      "oracle": "Reject a UI pack that attempts executable code, privileged operations, hidden warnings, identity changes or required resources fetched at render time."
+    },
+    "V2-14": {
+      "work": "17",
+      "obligation": "Keep user data across revisions",
+      "oracle": "Upgrade with a database at an incompatible schema, concurrent reader and unknown files. Reject unsupported downgrade; never infer data rollback from binary rollback."
+    },
+    "V2-15": {
+      "work": "18",
+      "obligation": "Two incompatible generations",
+      "oracle": "Read fixtures with both v1 and v2 clients. No old executable can treat a v2 root as uninstalled and overwrite it; isolate the root if fencing is not enforceable."
+    },
+    "V2-16": {
+      "work": "19",
+      "obligation": "External author control",
+      "oracle": "Build a consumer in another directory with an installed package and no private includes. Supply a custom flow. Bind only allowed methods and recover after disconnect."
+    },
+    "V2-17": {
+      "work": "20",
+      "obligation": "Accessible fallback",
+      "oracle": "Exercise missing terminal capabilities, small window, output redirection, keyboard-only and screen reader across locale changes; record outcome and actual text, not only screenshots."
+    },
+    "V2-18": {
+      "work": "21",
+      "obligation": "Period-correct without impersonation",
+      "oracle": "Test on a real nominated system version; verify focus, roles, text scaling, RTL, contrast, access keys, native confirmations and publisher identity with assistive technology."
+    },
+    "V2-19": {
+      "work": "22",
+      "obligation": "Channel does not own installed files",
+      "oracle": "Install a real MSI. Discover it from another entry point, hand off to Windows Installer, independently observe removal. Handle mismatch or a missing owner without direct cleanup."
+    },
+    "V2-20": {
+      "work": "22",
+      "obligation": "No silent cross-owner takeover",
+      "oracle": "Support an imported artifact with no maintenance interface. Expose only its proven routes. Decline in-place conversion when effects or user-data rules are incomplete."
+    },
+    "V2-21": {
+      "work": "23",
+      "obligation": "No unbounded plan reply",
+      "oracle": "Run growth series with short and long names, increasing payload sizes and record histories. Check plan paging, cache eviction and peak disk including concurrent staging and backup."
+    },
+    "V2-22": {
+      "work": "24",
+      "obligation": "Unattended equals reviewed",
+      "oracle": "Two ordinary authors supply identical answers through GUI and response file. Compare normalized effects and actual installed observations; a policy conflict stops both."
+    },
+    "V2-23": {
+      "work": "25",
+      "obligation": "Supported profile equals shipped bytes",
+      "oracle": "Compare registry, installed artifacts, loader imports, language closure and release claims; exercise refusal on a near-neighbour unsupported target."
+    },
+    "V2-24": {
+      "work": "26",
+      "obligation": "Independent reproducibility",
+      "oracle": "Release engineer reconstructs unsigned stage, inventories components and reproduces upgrade and recovery using only candidate distribution documentation and recorded inputs."
+    },
+    "V2-25": {
+      "work": "05",
+      "obligation": "Proportionate language choice",
+      "oracle": "Compare two implementations of a real task: identity of outcomes, measured marginal cost, dependency floor, maintenance and alternatives. Exercise the oldest claimed compiler and loader."
+    },
+    "V2-26": {
+      "work": "09",
+      "obligation": "Opt-in era and desktop",
+      "oracle": "Same plan under adaptive, exact Vista, 7 and custom rendering. Block an incompatible mandatory shell or variant; no era preference changes target API level. Repeat Qt-only, GTK-only, both and neither."
+    },
+    "V2-27": {
+      "work": "11",
+      "obligation": "Existing installer only",
+      "oracle": "Input and output installer digest identical. Validate the channel manifest against independent schema and test known scope, unattended switches and native detection without a USK runtime."
+    },
+    "V2-28": {
+      "work": "13",
+      "obligation": "Exactly one writer",
+      "oracle": "Drop a reply, collide two writers, replay one request and restart at each durability boundary. Independent observation finds either one committed effect or explicit reconciliation."
+    },
+    "V2-29": {
+      "work": "16",
+      "obligation": "Unrelated payload lifecycle",
+      "oracle": "Fresh ordinary account, no developer checkout or dedicated volume. Install, launch, damage, repair and remove. Compare a foreign file and user data byte for byte."
+    },
+    "V2-30": {
+      "work": "23",
+      "obligation": "Measured ceilings",
+      "oracle": "Test at and adjacent to each documented bound with cold and warm data, spill denied, slow reads and disk reserve. Report peaks, bytes and all failures. Verify unchanged old state on refusal."
+    },
+    "V2-31": {
+      "work": "24",
+      "obligation": "Dual use without a dependency cycle",
+      "oracle": "Stop and replace a host through its independent setup. Preserve managed application leases and records; reject crossed instance or capability handles."
+    },
+    "V2-32": {
+      "work": "35",
+      "obligation": "Non-stream platform",
+      "oracle": "Round-trip variable records and code pages under a declared native profile. Reject an unrepresentable record before emission. No unsupported target runtime claim."
+    },
+    "V2-33": {
+      "work": "09",
+      "obligation": "Separate compatibility and preference",
+      "oracle": "Require GTK and prefer compact. Remove a required disclosure from compact: return an explained eligible GTK alternative, or refuse if compact is required. A matching theme on Qt cannot satisfy GTK."
+    },
+    "V2-34": {
+      "work": "09",
+      "obligation": "Bounded semantic coverage",
+      "oracle": "Use a vocabulary longer than a host word. Reject missing final fact, duplicates, unordered IDs and unsupported mandatory fields. Exercise both small and wide data models."
+    },
+    "V2-35": {
+      "work": "10",
+      "obligation": "Presentation-only change versus new effect",
+      "oracle": "Change font, language and shell while reviewing. Retain plan identity, edits and focus; recheck disclosure access. Change destination or owner: invalidate stale review and obtain a new plan before effects."
+    },
+    "V2-36": {
+      "work": "11",
+      "obligation": "Build without a shell",
+      "oracle": "Start from a finished MSI and request only WinGet metadata. Check exact artifact identity, detection, scope and automation. No USK dependency, execution of supplied installer during generation or public submission."
+    },
+    "V2-37": {
+      "work": "21",
+      "obligation": "Lossless edit and upgrade",
+      "oracle": "In the supported designer change spacing and a local control. Regenerate twice with a new base. Preserve edits, reject missing required roles, explain conflicts and reproduce a clean command-line build."
+    },
+    "V2-38": {
+      "work": "21",
+      "obligation": "Usable under constraints",
+      "oracle": "Cross minimum geometry with enlarged text, translated and bidi content, screen reader, keyboard-only and live scale changes. Verify reachability, focus restoration and complete text after reflow; refuse an unusable mandatory route."
+    },
+    "V2-39": {
+      "work": "23",
+      "obligation": "Order without metadata duplication",
+      "oracle": "Compare full entry copy, offset pairs and in-place physical ordering. Preserve canonical output, rejection, input stability, deadlines and cancellation over shuffled, malformed and long-name archives. Record peak memory separately from elapsed time."
+    },
+    "V2-40": {
+      "work": "24",
+      "obligation": "Patch or maintain a fork",
+      "oracle": "An external author binds a stock kit, an overlay and a custom client, then applies a base update. Verify digest changes, conflict reporting, independently working recovery and no changes to final application bytes."
+    }
+  }
+}

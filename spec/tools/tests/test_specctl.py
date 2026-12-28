@@ -194,12 +194,34 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(code,0);self.assertEqual(result['product_acceptance_executed'],0)
         self.assertEqual(result['adoption'],'adopted')
         self.assertEqual(result['import_manifest_adoption'],'not_performed')
-        self.assertEqual(result['target_release'],'1.1.0')
+        self.assertEqual(result['target_release'],'2.0.0')
+        self.assertEqual(result['planning_stage'],'planning')
+        self.assertEqual(result['legacy_1_1']['target_release'],'1.1.0')
         self.assertEqual(result['selected_release_readiness'],'not established')
         self.assertEqual(result['release_readiness'],'not_established')
-        self.assertEqual(result['initial_profile']['graphical_adapter'],'WinForms OEM+')
+        self.assertEqual(result['initial_profile']['graphical_adapter'],'Win32 OEM+')
+        self.assertEqual(result['legacy_1_1']['graphical_adapter'],'WinForms OEM+')
         self.assertFalse(result['authority_granted_by_spec_projection'])
         self.assertEqual(result['campaign_authority']['status'],'active')
+    def test_roadmap_refuses_loss_and_false_claims(self):
+        for mutation, error in (
+                (lambda p: p['requirements'].pop(next(iter(p['requirements']))), 'lost requirement'),
+                (lambda p: p['prior_tasks'].clear(), 'lost prior task'),
+                (lambda p: p['decisions'].clear(), 'lost decision'),
+                (lambda p: p['work']['27'].update(needs=[]), '2.0 gate'),
+                (lambda p: p['work']['27'].update(needs=['28']), 'cycle'),
+                (lambda p: p['work']['27'].update(needs=['26', '35']), '2.0 gate'),
+                (lambda p: p['designs']['V2-01'].update(passed=True), 'invalid test design'),
+                (lambda p: p['designs'].pop('V2-40'), 'lost design'),
+                (lambda p: p.update(stage='published'), 'planning only'),
+                (lambda p: p.update(authority=True), 'planning only')):
+            with self.subTest(error=error):
+                data=copy.deepcopy(self.bundle['roadmap'])
+                mutation(data)
+                with self.assertRaisesRegex(m.SpecError, error):
+                    m.validate_roadmap(data, self.bundle['requirements'],
+                                       self.bundle['tasks'], self.bundle['decisions'])
+
     def test_missing_aide_schema(self):
         with tempfile.TemporaryDirectory() as td:
             with self.assertRaises(m.SpecError):

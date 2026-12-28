@@ -3,12 +3,14 @@ type: "Engineering Specification"
 title: "Dependency-ordered implementation programme"
 description: "Build complete slices while retaining the existing kernel and stopping at unsatisfied authority gates."
 tags: ["universal-setup","execution"]
-generated: {"by": "chatgpt/gpt-6-astra-pro","at": "2026-09-20T12:23:08Z"}
+generated: {"by": "chatgpt/gpt-6-astra-pro","at": "2026-12-28T01:16:50+11:00"}
 sources: [{"id": "REPO-README","resource": "https://github.com/Julesc013/universal-setup/blob/0ca648a2c4fa8a37bb78a22639578093aecf6254/README.md","title": "Universal Setup pinned README"},{"id": "CONVERSATION","resource": "urn:usk:input:current-conversation-design","title": "Current conversation: enterprise synthesis and specification-authoring request; not a full transcript export"},{"id": "USR-EUREKA","resource": "urn:sha256:d466fef4c8c06adb4a64c1069ba098e623bee0bdce1af13baddf4c0b30c7097b","title": "User-supplied Eureka setup integration review"},{"id": "USR-SYSPANE","resource": "urn:sha256:0bb15977ef76559f166352751b0043060ff240a844d97d6a7b74a41e95185879","title": "User-supplied SysPane setup integration review"}]
-usk_spec: {"profile": "usk-engineering/0.1.0-draft.1","id": "USK-S-ROADMAP","revision": "1","status": "proposed","authority": "engineering-intent-only-after-adoption","owner": "universal-setup","layer": "design","depends_on": ["USK-S-WORK","USK-S-PUB","USK-S-AUTHOR"]}
+usk_spec: {"profile": "usk-engineering/0.1.0-draft.1","id": "USK-S-ROADMAP","revision": "2","status": "proposed","authority": "engineering-intent-only-after-adoption","owner": "universal-setup","layer": "design","depends_on": ["USK-S-WORK","USK-S-PUB","USK-S-AUTHOR"]}
 ---
 
 # Dependency-ordered implementation programme
+
+> **2.0 planning:** [Current architecture and precedence](../plan/foundation.md). Earlier 1.x sequencing, first-shell and language choices below are historical. Keep applicable requirements, tests and evidence; this document does not qualify an implementation.
 
 ## Milestones
 M0 adopt this spec, reconcile conflicts and characterize the exact baseline. M1 close bounded inventory, publication, concurrency and operation-specific recovery. M2 deliver no-code authoring and a one-shot human/machine host. M3 deliver owned operations, TUI and a native prefab shell. M4 qualify tiny and demanding consumers with lifecycle/preservation proof. M5 add enterprise native effects/prerequisites/reboot/delegation. M6 add secure optional network servicing. M7 extend targets, bindings and public compatibility based on evidence.
