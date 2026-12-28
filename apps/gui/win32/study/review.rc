@@ -1,0 +1,22 @@
+/* SPDX-FileCopyrightText: 2026 Jules C
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <windows.h>
+#include "resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDD_REVIEW DIALOGEX 0, 0, 268, 165
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Setup preview"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Review changes", IDC_HEADING, 12, 10, 244, 14, SS_NOPREFIX
+    EDITTEXT IDC_DETAILS, 12, 29, 244, 81,
+             ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Preview only. Nothing will be changed.", IDC_NOTICE, 12, 116, 244, 14, SS_NOPREFIX
+    DEFPUSHBUTTON "Close", IDCANCEL, 206, 140, 50, 14
+END
+
+IDR_TEXT RCDATA "review-study.txt"

@@ -1,0 +1,9 @@
+Northwind Notes 2.2 → 2.3
+Publisher: Example Software (illustrative)
+Managed by: Windows Installer · This user only
+
+Update the application and offline help.
+Keep your notebooks and settings.
+Removal of the previous application files is required.
+
+Close Notes before continuing. No restart is expected.

@@ -5,6 +5,8 @@ should be able to supply an app or an existing installer, choose how it is
 distributed and get a maintainable result. The application need not link the
 runtime. An embedded manager must also be installable independently.
 
+- [Native shell kits: which parts to share, author or buy](../spec/plan/shell-kits.md)
+- [Experiments, source findings and restart decisions](architecture/shell_kit_study.md)
 - [Architecture, language choices and native profiles](../spec/plan/foundation.md)
 - [Author, user and integration journeys](../spec/plan/delivery.md)
 - [Dependency graph, outcomes, mapping and tests](../spec/plan/roadmap.v2.json)
@@ -12,11 +14,13 @@ runtime. An embedded manager must also be installable independently.
 
 ## First changes and next proof
 
-This checkpoint changes the planning target, developer store, renderer rules
+The initial checkpoint changed the planning target, developer store, renderer rules
 and a private, non-shipping selector test. The [boundary study](architecture/portable_boundary_study.md)
 documents the version-only link split, Windows envelope correction, remaining
 metadata gaps and measured planning workloads. It does **not** implement the new
 builder, change published SDK symbols or resolve historical recovery failures.
+
+The next checkpoint adds two **inert** editable resource studies, a revised private selector and eight supplementary designs. It does not qualify any engine or client. [Promotion run 52125136155](https://github.com/Julesc013/universal-setup/actions/runs/52125136155) on `162f18b` failed the registered candidate and five recovery steps. Inspect fixture receipts separately before attributing causes.
 
 1. Freeze comparison cases and measure the five interrupted-repair routes.
    Collect independent outcomes, terminal response and post-disconnect work.

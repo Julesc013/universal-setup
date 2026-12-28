@@ -1005,7 +1005,7 @@ def validate_roadmap(plan: dict, reqs: dict, tasks: dict, decisions: list) -> No
                 and route['work'] in work and route['scope'] in ('Gate', 'Engineering', 'Later')
                 and ((route['scope'] == 'Later') == (route['work'] not in required)),
                 'invalid disposition ' + rid)
-    require(exact(plan['designs'], (f'V2-{n:02d}' for n in range(1, 33))), 'lost design')
+    require(exact(plan['designs'], (f'V2-{n:02d}' for n in range(1, 41))), 'lost design')
     for key, row in plan['designs'].items():
         require(exact(row, ('work', 'obligation', 'oracle')) and all(map(phrase, row.values()))
                 and row['work'] in work, 'invalid test design ' + key)

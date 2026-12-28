@@ -3,9 +3,9 @@ type: "Engineering Specification"
 title: "Universal Setup 2.0: product and architecture"
 description: "Planning direction, portability, ownership, native presentation, reuse and transition gates."
 tags: ["universal-setup", "planning"]
-generated: {"by": "chatgpt/gpt-6-astra-pro", "at": "2026-12-28T01:12:45+11:00"}
+generated: {"by": "chatgpt/gpt-6-astra-pro", "at": "2026-12-28T14:13:20+11:00"}
 sources: [{"id": "CONVERSATION", "resource": "urn:usk:input:current-conversation-design", "title": "Owner direction, 28 December 2026: 2.0 planning and initial separation"}]
-usk_spec: {"profile": "usk-engineering/0.1.0-draft.1", "id": "USK-S-FOUNDATION", "revision": "1", "status": "proposed", "authority": "engineering-intent-only-after-adoption", "owner": "universal-setup", "layer": "design", "depends_on": ["USK-S-PORT", "USK-S-PRESENT", "USK-S-REL", "USK-S-MODULES"]}
+usk_spec: {"profile": "usk-engineering/0.1.0-draft.1", "id": "USK-S-FOUNDATION", "revision": "2", "status": "proposed", "authority": "engineering-intent-only-after-adoption", "owner": "universal-setup", "layer": "design", "depends_on": ["USK-S-PORT", "USK-S-PRESENT", "USK-S-REL", "USK-S-MODULES"]}
 ---
 
 # Universal Setup 2.0: product and architecture
@@ -69,12 +69,14 @@ Use the same identifier across an upgrade **only when the owner says it is the s
 
 ## 03 / Customizable native experiences
 
+[Native shell kits](shell-kits.md) refines this design. Start by checking whether the owner needs any custom client. Prefer stock binaries and editable native project sources over runtime layout interpretation. A preset is only a saved author choice.
+
 Design the state around **tasks and decisions**, not pages. A review must identify product and publisher, affected installation and its owner, current versus proposed version, scope, destination, selected components, expected effects, preserved and removed data, space, reboot, privileges, limitations, warnings and next steps. An absent impact is encoded as absent or unknown, never an invented zero. The same review may occupy one window, several pages, a scrollable transcript, or a machine document.
 
 ### Five independently replaceable pieces
 
 1. **Facts and commands:** the service returns a versioned snapshot. An action has semantic ID, instance, inputs, preconditions, current disposition, reasons, required authorization and disclosure references. Separate known, implemented, provider-present, qualified, policy-allowed and currently possible.
-2. **Interaction recipe:** grouped decisions, prerequisites between decisions, optional explanations and review points. A finite, checked graph supports backtracking and summaries. No executable expressions. The compiler proves all paths reach completion, refusal or safe return and cannot skip review.
+2. **Interaction recipe:** grouped decisions, prerequisites between decisions, optional explanations and review points. Use service questions and local grouping first. No executable expressions. If a finite recipe is later needed, validate reachability of safe exits and mandatory review, including Back and interruption; do not require a second lifecycle state machine.
 3. **Presentation profile:** defaults for task order, density, native vocabulary, help placement, modality, key roles and progress affordances for a particular platform, era and desktop. It maps semantics to roles, never to pixels or assumed global button order.
 4. **Product overlay:** localized copy, image assets, support links, welcome and completion material and optional explanations. Do not override verified identity, privilege wording, destructive labels, consequence text or native trust dialogs. Separate product defaults that can change the plan from purely cosmetic overrides.
 5. **Renderer:** actual controls, geometry, event loop, focus, input method, accessibility, accessible names, terminal capabilities and response to system settings. A developer can replace all of this using the client API. A custom UI is not a trusted enforcement point.
@@ -87,7 +89,7 @@ Compose small versioned traits: execution profile, native manager, toolkit ABI, 
 
 1. Remove unavailable binaries before loading them, including incompatible toolkit ABI, OS APIs, missing framework, wrong architecture and desktop transport. Check exact supported combinations, not just OS version strings.
 2. Respect machine mode, redirection, session type and administrative policy. An unattended operation lacking a necessary choice fails with the field names. Never prompt on a pipe. Do not load a graphical framework to determine whether it exists.
-3. Prefer a verified System Native profile for this target and desktop, then an explicitly approved compatible profile, then a documented accessible fallback. Built-in recovery and line mode must work without optional appearance packs. If the platform controls UI, hand off and explain the transition.
+3. Prefer a verified System Native profile for this target and desktop, then an explicitly approved compatible profile, then a documented accessible fallback where the launch context permits one. Built-in recovery and line mode must work without optional appearance packs. If the platform controls UI, hand off and explain the transition.
 4. Merge defaults deterministically: core semantic requirements and policy are fixed, platform and era supply defaults, product overlays fill allowed slots, user and OS accessibility settings override decoration. Resolve conflicting equal-priority values at build time. No dependency on filesystem iteration order. Log the selected chain and reasons.
 5. Inspect compiled assets for resource limits, unknown mandatory fields and unsafe text. A locale fallback must preserve authoritative content. React to display and setting changes by reprojecting the same review; invalidate the plan only on a material change.
 
@@ -125,7 +127,7 @@ Maintain style separately from the minimum loadable target. A Vista presentation
 
 **Packaging strategy.** Offer thin, offline complete, or separate target artifacts behind one release index. Charge all resources and runtimes to the artifact actually downloaded. Do not launch an incompatible executable to discover its incompatibility. The chooser itself needs a documented floor, a non-executable catalog alternative and manual selection for another machine. A compatible multi-shell artifact carries its own identity and lists every dependent binary. Changing a pack changes artifact identity, not business rules. Old installed clients keep their applicable recovery pack.
 
-The private C90 probe selects the first compatible surface in a prevalidated host order. Its machine-word fact set is test vocabulary only. A production schema needs versioned sets, declared mandatory fields, compositional compatibility and reason codes; never truncate to host word size. It does not load resources, determine OS support, capture consent, execute or verify a plan.
+The private C90 probe now distinguishes launch context, shell, required and preferred variants, and sorted sets of host-local disclosure IDs. It reports incomplete, unavailable and alternate results in an approved order. A production protocol still needs versioned IDs, real fact values, binding checks, capabilities and user-facing explanations. It does not load resources, determine OS support, capture consent, execute or verify a plan.
 
 ## 04 / Language follows the artifact
 

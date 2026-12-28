@@ -212,6 +212,7 @@ class BundleTests(unittest.TestCase):
                 (lambda p: p['work']['27'].update(needs=['28']), 'cycle'),
                 (lambda p: p['work']['27'].update(needs=['26', '35']), '2.0 gate'),
                 (lambda p: p['designs']['V2-01'].update(passed=True), 'invalid test design'),
+                (lambda p: p['designs'].pop('V2-40'), 'lost design'),
                 (lambda p: p.update(stage='published'), 'planning only'),
                 (lambda p: p.update(authority=True), 'planning only')):
             with self.subTest(error=error):

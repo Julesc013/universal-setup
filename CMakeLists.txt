@@ -596,6 +596,20 @@ if(USK_BUILD_TESTS)
   usk_enable_strict_warnings(usk_presentation_select)
   add_test(NAME usk_presentation_select COMMAND usk_presentation_select)
 
+  if(WIN32 AND MSVC)
+    # Test-only native resource binding. No runtime, endpoint or UI interaction.
+    enable_language(RC)
+    add_executable(usk_win32_review_study
+      apps/gui/win32/study/review.c apps/gui/win32/study/review.rc)
+    target_include_directories(usk_win32_review_study PRIVATE spec/plan)
+    set_property(SOURCE apps/gui/win32/study/review.rc APPEND PROPERTY
+      OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/spec/plan/review-study.txt")
+    target_compile_options(usk_win32_review_study PRIVATE
+      "$<$<COMPILE_LANGUAGE:C>:/W4;/WX>")
+    target_link_libraries(usk_win32_review_study PRIVATE user32)
+    add_test(NAME usk_win32_review_study COMMAND usk_win32_review_study)
+  endif()
+
   if(WIN32)
     # Link the actual client transport without service channel/controller/engine.
     add_executable(usk_publisher_transport_client_smoke tests/native/usk_publisher_transport_client_smoke.cpp)
