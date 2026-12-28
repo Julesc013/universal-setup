@@ -1005,10 +1005,17 @@ def validate_roadmap(plan: dict, reqs: dict, tasks: dict, decisions: list) -> No
                 and route['work'] in work and route['scope'] in ('Gate', 'Engineering', 'Later')
                 and ((route['scope'] == 'Later') == (route['work'] not in required)),
                 'invalid disposition ' + rid)
-    require(exact(plan['designs'], (f'V2-{n:02d}' for n in range(1, 41))), 'lost design')
+    require(exact(plan['designs'], (f'V2-{n:02d}' for n in range(1, 53))), 'lost design')
     for key, row in plan['designs'].items():
         require(exact(row, ('work', 'obligation', 'oracle')) and all(map(phrase, row.values()))
                 and row['work'] in work, 'invalid test design ' + key)
+    # CZ identifiers follow the published study, not execution order. A visible
+    # design parked on a later train would otherwise pass the reference check.
+    for number, gate in enumerate(('03', '10', '11', '22', '16', '17', '24', '26')):
+        design = plan['designs'][f'V2-{41 + number}']
+        tag = f'CZ{number}:'
+        require(design['work'] == gate and design['obligation'].startswith(tag)
+                and tag in work[gate]['exit'], 'customer zero gate ' + tag)
 
 
 

@@ -1,0 +1,13 @@
+"""Research wrapper for the exact USK authoring tools. No installer or runtime included."""
+import sys
+def main():
+    if sys.argv[1:2] == ["--study-info"]:
+        print("USK authoring study | source 1d8a02c4fa0927ab398b1fc0e9c03b6004e0a50d | build BUILDNUM | unsigned | no installation authority")
+        return 0
+    if sys.argv[1:2] == ["selection"]:
+        from usk_bundle_selection import main as select
+        return select(sys.argv[2:])
+    from usk_bundle_author import main as author
+    return author(sys.argv[1:])
+if __name__ == "__main__":
+    raise SystemExit(main())

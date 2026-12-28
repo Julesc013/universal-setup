@@ -587,14 +587,25 @@ endif()
 if(USK_BUILD_TESTS)
   enable_testing()
 
-  # Private design probe. No shipped library or SDK exports these symbols.
-  add_executable(usk_presentation_select
-    runtime/setup/presentation/select.c tests/native/usk_presentation_select.c)
-  target_include_directories(usk_presentation_select PRIVATE runtime/setup/presentation)
+  # Stock test and external consumers use the same study target and header.
+  # The separately built study package never enters the v1 SDK.
+  add_subdirectory(runtime/setup/presentation)
+  usk_enable_strict_warnings(usk_study_select)
+  add_executable(usk_presentation_select tests/native/usk_presentation_select.c)
+  target_link_libraries(usk_presentation_select PRIVATE USKStudy::Select)
   set_target_properties(usk_presentation_select PROPERTIES
     C_STANDARD 90 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
   usk_enable_strict_warnings(usk_presentation_select)
   add_test(NAME usk_presentation_select COMMAND usk_presentation_select)
+  if(NOT CMAKE_CROSSCOMPILING)
+    add_test(NAME usk_study_relocated
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/sdk/study/check.py"
+        --cmake "${CMAKE_COMMAND}" --ctest "${CMAKE_CTEST_COMMAND}"
+        --generator "${CMAKE_GENERATOR}" --platform "${CMAKE_GENERATOR_PLATFORM}"
+        --config "$<IF:$<BOOL:$<CONFIG>>,$<CONFIG>,Release>")
+    set_tests_properties(usk_study_relocated PROPERTIES RUN_SERIAL TRUE TIMEOUT 180)
+  endif()
 
   if(WIN32 AND MSVC)
     # Test-only native resource binding. No runtime, endpoint or UI interaction.

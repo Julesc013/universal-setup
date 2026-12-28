@@ -1,0 +1,225 @@
+{
+  "host": "x86_64-linux-gnu",
+  "gcc": "14.2.0",
+  "dpkg_query": "Debian dpkg-query package management program query tool version 1.22.22 (amd64).",
+  "objects": {
+    "32": {
+      "undefined": "",
+      "size_table": [
+        "503",
+        "0",
+        "0"
+      ]
+    },
+    "64": {
+      "undefined": "",
+      "size_table": [
+        "636",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "host_core_sha256": "4ccd0521801bf9474ef69a11a95fd489cb7d050a421f8b733939f11021d9a90f",
+  "lines": {
+    "P": "usk-ext-example\tall\t1.0.0\tinstall ok installed\n",
+    "I": "usk-ext-example\tall\t1.0.0\tinstall ok unpacked\n",
+    "N": "usk-ext-example\tall\t\tunknown ok not-installed\n",
+    "X": "usk-ext-example\tall\t1.0.0\thold ok installed\n"
+  },
+  "passed": 32,
+  "cases": [
+    [
+      "both",
+      "N",
+      "N",
+      "0 0"
+    ],
+    [
+      "both",
+      "N",
+      "P",
+      "1 20"
+    ],
+    [
+      "both",
+      "N",
+      "I",
+      "4 0"
+    ],
+    [
+      "both",
+      "N",
+      "X",
+      "2 0"
+    ],
+    [
+      "both",
+      "P",
+      "N",
+      "1 10"
+    ],
+    [
+      "both",
+      "P",
+      "P",
+      "3 0"
+    ],
+    [
+      "both",
+      "P",
+      "I",
+      "4 0"
+    ],
+    [
+      "both",
+      "P",
+      "X",
+      "2 0"
+    ],
+    [
+      "both",
+      "I",
+      "N",
+      "4 0"
+    ],
+    [
+      "both",
+      "I",
+      "P",
+      "4 0"
+    ],
+    [
+      "both",
+      "I",
+      "I",
+      "4 0"
+    ],
+    [
+      "both",
+      "I",
+      "X",
+      "4 0"
+    ],
+    [
+      "both",
+      "X",
+      "N",
+      "2 0"
+    ],
+    [
+      "both",
+      "X",
+      "P",
+      "2 0"
+    ],
+    [
+      "both",
+      "X",
+      "I",
+      "4 0"
+    ],
+    [
+      "both",
+      "X",
+      "X",
+      "2 0"
+    ],
+    [
+      "size",
+      "P",
+      "N",
+      "5 0"
+    ],
+    [
+      "version",
+      "P",
+      "N",
+      "5 0"
+    ],
+    [
+      "wrong",
+      "P",
+      "N",
+      "5 0"
+    ],
+    [
+      "missing",
+      "P",
+      "N",
+      "5 0"
+    ],
+    [
+      "duplicate",
+      "P",
+      "N",
+      "5 0"
+    ],
+    [
+      "empty",
+      "P",
+      "N",
+      "5 0"
+    ],
+    [
+      "both",
+      "P",
+      "short",
+      "2 0"
+    ],
+    [
+      "both",
+      "P",
+      "long",
+      "2 0"
+    ],
+    [
+      "both",
+      "P",
+      "wrong-key",
+      "2 0"
+    ],
+    [
+      "over",
+      "P",
+      "N",
+      "6 0"
+    ],
+    [
+      "switched",
+      "N",
+      "P",
+      "7 0"
+    ],
+    [
+      "switched",
+      "P",
+      "N",
+      "1 10"
+    ],
+    [
+      "switched",
+      "N",
+      "N",
+      "7 0"
+    ],
+    [
+      "other-scope",
+      "P",
+      "N",
+      "2 0"
+    ],
+    [
+      "stock",
+      "P",
+      "N",
+      "1 10"
+    ],
+    [
+      "extra",
+      "N",
+      "P",
+      "1 20"
+    ]
+  ]
+}

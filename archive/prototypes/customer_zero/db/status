@@ -1,0 +1,8 @@
+Package: usk-ext-example
+Status: install ok installed
+Priority: optional
+Section: misc
+Maintainer: Example Lab <demo@example.invalid>
+Architecture: all
+Version: 1.0.0
+Description: Study example for ownership observation

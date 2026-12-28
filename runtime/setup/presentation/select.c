@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include "select.h"
+#include <usk_study/select.h>
 
 static int valid(const struct usk_fact_set *set)
 {
