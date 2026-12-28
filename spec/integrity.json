@@ -2,7 +2,7 @@
   "schema": "usk.spec.integrity/1",
   "algorithm": "sha256",
   "self_excluded": "integrity.json",
-  "aggregate_sha256": "7e38382d1b1c426e70b7164e46190b2049d8e0ba16d31a584e3e63a4d6db9d8a",
+  "aggregate_sha256": "928e8e7ede13bd8747fc73c180e10eb8fdd88e1e3cfa99bd0b9287360ebaf635",
   "files": [
     {
       "path": ".gitattributes",
@@ -81,8 +81,8 @@
     },
     {
       "path": "derived/catalogue.json",
-      "bytes": 236741,
-      "sha256": "88dc8569d53167a2b6c2c5f55efba8c3bdfa2071f68b318450f62876d6bfeadb"
+      "bytes": 237224,
+      "sha256": "2ad07eca13c2b491b3ab616b351078cb32c48168b517652dadb1e2460aaffd72"
     },
     {
       "path": "derived/index.md",
@@ -157,7 +157,7 @@
     {
       "path": "index.md",
       "bytes": 1705,
-      "sha256": "c2661df5c2a3720ddcfd646951dfa3d92f69dd5a12bd411084bd6134b6447a77"
+      "sha256": "741676cf5e06951568e415558d1ee3c4c498d5c933f0e1406c5dd100c7ced8dc"
     },
     {
       "path": "integration/AGENTS.md.txt",
@@ -350,19 +350,24 @@
       "sha256": "5eff6ad31ffddde62fd421aa5762787aa1b7ffb81719c03cfc826c1468b804f4"
     },
     {
+      "path": "plan/customer-zero.md",
+      "bytes": 28160,
+      "sha256": "8ef80f247d742e9510e8924a4a5efaa8f54779c3ab3378dec0cddd65679c14ae"
+    },
+    {
       "path": "plan/delivery.md",
       "bytes": 18633,
       "sha256": "a82b49927ae3cc320bd8e9baa46924b1a8f5cf71ec00afd32dc8e33b3dda5129"
     },
     {
       "path": "plan/foundation.md",
-      "bytes": 55576,
-      "sha256": "c2169189161c0a4786b1ac3c031c4c06c6f1c2068687ab8dbc05ae3cee84e078"
+      "bytes": 55945,
+      "sha256": "540a1fb4608d57ae511e9da24ce5126a50be184627c4596cf6b8917e3d2d8b37"
     },
     {
       "path": "plan/index.md",
-      "bytes": 900,
-      "sha256": "b5959e880aea3ceb2777e90b1d978cd52e07e924889900cd9463bfffcad64e40"
+      "bytes": 1108,
+      "sha256": "4df9e8c50fcd63bc96652c22c70e9a077d43e7d829e275000b94ef91a60e9a5a"
     },
     {
       "path": "plan/open-decisions.json",
@@ -391,8 +396,8 @@
     },
     {
       "path": "plan/roadmap.v2.json",
-      "bytes": 42608,
-      "sha256": "5df5ec05932462a0ffd0aa9c8cd9e30781edcfa113f8a9b83a01d4f8d1d90688"
+      "bytes": 47203,
+      "sha256": "d11bd4c63fe1b865c402a41091982520eb725ccadb7ad2308b5fe3724e0c1a72"
     },
     {
       "path": "plan/shell-kits.md",
@@ -776,8 +781,8 @@
     },
     {
       "path": "start-here.md",
-      "bytes": 5997,
-      "sha256": "7ca09a0af5342db3f742e5a41e51cd0efc5990552e2685249cd6b4299898a276"
+      "bytes": 6060,
+      "sha256": "302c859eb022de831af84de9baab29c15e57c662ec81d7b612c771f1494d6425"
     },
     {
       "path": "tools/index.md",
@@ -791,13 +796,13 @@
     },
     {
       "path": "tools/specctl.py",
-      "bytes": 92046,
-      "sha256": "af1ff49e2d68adad579abd297aa14d0f29baea060dafeea5fc0299595826e995"
+      "bytes": 92529,
+      "sha256": "19f9f2f01e4c861aab4a82d603b4fa2a9ec5356b58f18ae8ddb983de2050c99c"
     },
     {
       "path": "tools/tests/test_specctl.py",
-      "bytes": 41457,
-      "sha256": "bc72a72c4ef039c8183f52ae41f501ab2f7ffecc6402ad645dd67e75dc1c83a6"
+      "bytes": 41651,
+      "sha256": "2bc1fa4233cc5bb8128c6a1d64bd6acfb39dcbfade8e4c045db4c50d8c3d6b3c"
     },
     {
       "path": "tools/workbench.md",

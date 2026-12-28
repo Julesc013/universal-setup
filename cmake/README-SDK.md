@@ -14,8 +14,11 @@ propagates the Windows `USK_USE_SHARED` declaration automatically. Consumers
 that only inspect declarations can use `UniversalSetup::Headers`.
 
 The source repository's `usu` declarations are deliberately not installed:
-their callable runtime is not implemented or exported. The supported compiled
-SDK surface is the four `usk_*_v1` functions recorded in the ABI manifest.
+their callable runtime is not implemented or exported. The experimental SDK
+exports the five functions in the [ABI manifest](../contracts/abi/usk_c_abi.v1.toml),
+including the opt-in `usk_context_create_publisher_v1`. Presence of the
+symbol does not establish that a publisher exists, or that it is qualified.
+The standalone presentation study is not part of this package.
 Private C++ lifecycle, archive, transaction, state, and policy types are not
 installed or exported as SDK targets.
 

@@ -1,0 +1,68 @@
+{
+  "schema": "usk.authoring_project.v1",
+  "product_id": "org.example.trip",
+  "publisher_id": "org.example.lab",
+  "product_version": "1.0.0",
+  "allowed_scopes": [
+    "portable",
+    "machine"
+  ],
+  "components": [
+    {
+      "id": "core",
+      "required": true,
+      "default_selected": false,
+      "requires": [],
+      "conflicts": [],
+      "variants": [
+        {
+          "target": "debian-trixie",
+          "files": [
+            {
+              "source": "hello",
+              "path": "bin/hello"
+            }
+          ]
+        },
+        {
+          "target": "example-private-os",
+          "files": [
+            {
+              "source": "hello",
+              "path": "bin/hello"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "required": false,
+      "default_selected": false,
+      "requires": [
+        "core"
+      ],
+      "conflicts": [],
+      "variants": [
+        {
+          "target": "debian-trixie",
+          "files": [
+            {
+              "source": "help.txt",
+              "path": "doc/help.txt"
+            }
+          ]
+        },
+        {
+          "target": "example-private-os",
+          "files": [
+            {
+              "source": "help.txt",
+              "path": "doc/help.txt"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

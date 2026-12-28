@@ -6,6 +6,8 @@ distributed and get a maintainable result. The application need not link the
 runtime. An embedded manager must also be installable independently.
 
 - [Native shell kits: which parts to share, author or buy](../spec/plan/shell-kits.md)
+- [Customer zero: roles, public contracts, language floors and recovery](../spec/plan/customer-zero.md)
+- [Run both studies and see what remains unproved](architecture/customer_zero.md)
 - [Experiments, source findings and restart decisions](architecture/shell_kit_study.md)
 - [Architecture, language choices and native profiles](../spec/plan/foundation.md)
 - [Author, user and integration journeys](../spec/plan/delivery.md)
@@ -21,6 +23,15 @@ metadata gaps and measured planning workloads. It does **not** implement the new
 builder, change published SDK symbols or resolve historical recovery failures.
 
 The next checkpoint adds two **inert** editable resource studies, a revised private selector and eight supplementary designs. It does not qualify any engine or client. [Promotion run 52125136155](https://github.com/Julesc013/universal-setup/actions/runs/52125136155) on `162f18b` failed the registered candidate and five recovery steps. Inspect fixture receipts separately before attributing causes.
+
+The customer-zero checkpoint adds a standalone C selector study and portable
+author recipe, plus CZ0–7 and V2-41–52 test designs in the original graph.
+The [pinned report](architecture/portability_blueprint.md) records an earlier
+in-progress snapshot. [Run 52218220246](https://github.com/Julesc013/universal-setup/actions/runs/52218220246/job/161488549403)
+on `1d8a02c` **finished** with seven successful core jobs and 16 failed
+publisher steps: 23, 31, 33, 69, 71, 73, 75, 77, 79, 81, 82, 85, 87, 89,
+95 and 97. These are failed steps, not 16 independent diagnoses. Preserve
+the service and recovery cases separately. No admission or timeout change.
 
 1. Freeze comparison cases and measure the five interrupted-repair routes.
    Collect independent outcomes, terminal response and post-disconnect work.

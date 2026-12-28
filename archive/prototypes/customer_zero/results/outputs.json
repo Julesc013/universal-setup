@@ -1,0 +1,119 @@
+{
+  "author": {
+    "debian-trixie": {
+      "payload": "2cc2db95f4494291febb6761c24496eed5708223d371249f7ec543153dbedbe6",
+      "components": [
+        [
+          "core"
+        ],
+        [
+          "core",
+          "help"
+        ]
+      ],
+      "modes": {
+        "bin/hello": "0o644",
+        "doc/help.txt": "0o644"
+      },
+      "target": "debian-trixie",
+      "source_mode": "0o755"
+    },
+    "example-private-os": {
+      "payload": "2cc2db95f4494291febb6761c24496eed5708223d371249f7ec543153dbedbe6",
+      "components": [
+        [
+          "core"
+        ],
+        [
+          "core",
+          "help"
+        ]
+      ],
+      "modes": {
+        "bin/hello": "0o644",
+        "doc/help.txt": "0o644"
+      },
+      "target": "example-private-os",
+      "source_mode": "0o755"
+    },
+    "unrequested_destination_rejection": "bundle-author: invalid bundle path"
+  },
+  "finalized": {
+    "core": {
+      "final_bundle_sha256": "bc27e54ab8c54acbf6be3c3b5f0141faeb8e0fe24f059e3eaff204eb60d584c5",
+      "final_payload_sha256": "5cb27459516b920c1607531588f009e37357de2da9ec19d66a4543eb770955cf",
+      "requested_components": [],
+      "schema": "usk.bundle_selection_receipt.v1",
+      "selected_components": [
+        "core"
+      ],
+      "source_bundle_sha256": "56d69ea0e9aecb8174cfe06d1d082da68ebdb4b01f6041130e443ea442c5f5f0",
+      "source_payload_sha256": "2cc2db95f4494291febb6761c24496eed5708223d371249f7ec543153dbedbe6"
+    },
+    "core-help": {
+      "final_bundle_sha256": "b0445774aa731a8ecda266292474a84a27c3dbd4553fb5ddea69909b76f9a9a3",
+      "final_payload_sha256": "2cc2db95f4494291febb6761c24496eed5708223d371249f7ec543153dbedbe6",
+      "requested_components": [
+        "help"
+      ],
+      "schema": "usk.bundle_selection_receipt.v1",
+      "selected_components": [
+        "core",
+        "help"
+      ],
+      "source_bundle_sha256": "56d69ea0e9aecb8174cfe06d1d082da68ebdb4b01f6041130e443ea442c5f5f0",
+      "source_payload_sha256": "2cc2db95f4494291febb6761c24496eed5708223d371249f7ec543153dbedbe6"
+    }
+  },
+  "repeated_builds": 2,
+  "outputs": {
+    "portable-core": {
+      "files": {
+        "bin/hello": {
+          "sha256": "7126be94ddef70dc83dfcab085e18918af20668f003ce09a271f6bc704e314cd",
+          "mode": "0o755"
+        }
+      },
+      "size": 10240,
+      "sha256": "d97f15fb74f4da694cd8cb2a4ea7ab8843cf29073d9d4aaad7ed05a7df5cec78"
+    },
+    "debian-core": {
+      "files": {
+        "usr/bin/usk-ext-example": {
+          "sha256": "7126be94ddef70dc83dfcab085e18918af20668f003ce09a271f6bc704e314cd",
+          "mode": "0o755"
+        }
+      },
+      "size": 20672,
+      "sha256": "a05a4508a3468ec500dee0316d82903c7773d437864411f8a8d084a86f6ddc15"
+    },
+    "portable-core-help": {
+      "files": {
+        "bin/hello": {
+          "sha256": "7126be94ddef70dc83dfcab085e18918af20668f003ce09a271f6bc704e314cd",
+          "mode": "0o755"
+        },
+        "doc/help.txt": {
+          "sha256": "495c73e479d3c71e3b5606e7ab398319791490df17d21effea1cee65fbec0438",
+          "mode": "0o644"
+        }
+      },
+      "size": 10240,
+      "sha256": "fc72fbdcdf979a2db8e9a87e9fc1b1d4936253507f364440094fb23c02bf4913"
+    },
+    "debian-core-help": {
+      "files": {
+        "usr/bin/usk-ext-example": {
+          "sha256": "7126be94ddef70dc83dfcab085e18918af20668f003ce09a271f6bc704e314cd",
+          "mode": "0o755"
+        },
+        "usr/share/doc/usk-ext-example/help.txt": {
+          "sha256": "495c73e479d3c71e3b5606e7ab398319791490df17d21effea1cee65fbec0438",
+          "mode": "0o644"
+        }
+      },
+      "size": 20672,
+      "sha256": "79b95d90f15cbdbfe01d8ab43838aa90d7558a00f3efae5d420590ca88310ed1"
+    }
+  }
+}

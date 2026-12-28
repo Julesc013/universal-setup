@@ -14,6 +14,8 @@ usk_spec: {"profile": "usk-engineering/0.1.0-draft.1", "id": "USK-S-FOUNDATION",
 
 ## 01 / Decision and precedence
 
+The [customer-zero contract](customer-zero.md) refines this plan for ownership of tools, external kit parity, implementation choice and deployment floors. Use that contract over earlier proposals to expose private entry points, require a single language everywhere or install an implicit global runtime. For native UI work continue to use [shell kits](shell-kits.md).
+
 Target 2.0.0 instead of building 1.1 and 2.0 in parallel. A major change can replace APIs, repository structure, defaults and data formats. Existing data, pending work and user property require explicit recognition or safe refusal. Keep the installed 1.x contract intact until a separately named replacement passes its own evidence gates.
 
 This decision supersedes 1.1 scheduling, mandatory WinForms-first planning, blanket language mandates and product-specific adoption as a prerequisite. The [old selection](release-selection.json), [1.1 evidence model](programme-status.json), earlier task order, tests, immutable pins, and original requirements remain versioned inputs. Preserve their guarantees unless an explicit, reviewed disposition changes them. No new execution, signing, target, merge or publication authority flows from the plan. New work IDs are dependency records, never executable grants.

@@ -26,7 +26,7 @@
       "needs": [
         "01"
       ],
-      "exit": "Build a pure library, hosted client, reference runtime, host tools and shell targets. Change structure, language, SDK and CI rules together.",
+      "exit": "Build a pure library, hosted client, reference runtime, host tools and shell targets. Change structure, language, SDK and CI rules together. CZ0: independent bootstrap.",
       "negative": "A portable target importing a GUI, privileged worker or unselected toolkit fails. A declared adapter passes."
     },
     "04": {
@@ -45,7 +45,7 @@
         "03",
         "04"
       ],
-      "exit": "Checked sizes, views, bounded allocation, result ownership, value encoding and resource accounting; no-OS C90 build and two data models. Declare calling conventions and symbol exports. Compare implementation cost per profile. Demonstrate the minimal subset without imposing its language on the whole stack.",
+      "exit": "Checked sizes, views, bounded allocation, result ownership, value encoding and resource accounting; no-OS C90 build and two data models. Declare calling conventions and symbol exports. Compare implementation cost per profile. Demonstrate the minimal subset without imposing its language on the whole stack. Record the source, minimum transitive runtime and actual qualification floors separately for each artifact.",
       "negative": "Allocation failure at every site, bad widths, overflow, shortened record and mismatched allocator are tested. Reject unsupported platforms at configure time."
     },
     "06": {
@@ -55,7 +55,7 @@
         "02",
         "05"
       ],
-      "exit": "Version product, target, owner, catalog, evidence, state and journal separately. Share validation and component solving across tools and clients.",
+      "exit": "Version product, target, owner, catalog, evidence, state and journal separately. Share validation and component solving across tools and clients. Bind resource intent before target-specific projection.",
       "negative": "Duplicate keys, invalid Unicode, wrong target, critical extensions, metadata loss or incompatible limits fail precisely. Test 128/130 bytes and 4096/4097 boundaries."
     },
     "07": {
@@ -92,7 +92,7 @@
         "08",
         "09"
       ],
-      "exit": "One independent payload produces equivalent proposed actions in machine, human CLI, linear and two distinct native layouts. Change a component, replan and compare stale-review refusal. An independently authored reader uses the same transcript.",
+      "exit": "One independent payload produces equivalent proposed actions in machine, human CLI, linear and two distinct native layouts. Change a component, replan and compare stale-review refusal. An independently authored reader uses the same transcript. CZ1: no persistent installation.",
       "negative": "Preview has no executor. No terminal prompt or implicit acceptance in machine mode. Legacy canary is read-only."
     },
     "11": {
@@ -101,7 +101,7 @@
       "needs": [
         "06"
       ],
-      "exit": "One source definition; stage once; exact selection, deterministic local output, output-specific losses and signed bytes recorded separately. Load an existing artifact by verified description. From a supplied MSI, produce a draft channel manifest without USK, rebuilding or invoking the installer.",
+      "exit": "One source definition; stage once; exact selection, deterministic local output, output-specific losses and signed bytes recorded separately. Load an existing artifact by verified description. From a supplied MSI, produce a draft channel manifest without USK, rebuilding or invoking the installer. CZ2: self-package through the ordinary author.",
       "negative": "Check executable bits, case and normalization collisions, optional payload isolation and unsupported dependencies before emitting a deliverable."
     },
     "12": {
@@ -154,7 +154,7 @@
         "14",
         "15"
       ],
-      "exit": "A neutral V1 installs from a stock EXE, runs without a setup SDK, records every owned effect, repairs damaged bytes and removes only owned resources.",
+      "exit": "A neutral V1 installs from a stock EXE, runs without a setup SDK, records every owned effect, repairs damaged bytes and removes only owned resources. CZ4: ordinary per-user installation.",
       "negative": "Damage an owned file, add an unrelated file and modify user settings. Preserve both user and foreign content. Repeat after power/process interruptions."
     },
     "17": {
@@ -163,7 +163,7 @@
       "needs": [
         "16"
       ],
-      "exit": "V1 to V2, component modification, supported downgrade, move, retained generations, launch leases, rollback and collection by reference. Recovery is independent.",
+      "exit": "V1 to V2, component modification, supported downgrade, move, retained generations, launch leases, rollback and collection by reference. Recovery is independent. CZ5: self-maintenance under loss.",
       "negative": "No rollback across incompatible user schemas. Cross-volume copy and cutover never discard the last valid copy without a verified successor."
     },
     "18": {
@@ -184,7 +184,7 @@
         "11",
         "16"
       ],
-      "exit": "Source-only build, relocated static/shared package, child process and existing-app launcher examples from a clean external directory. Build a custom shell using public APIs only.",
+      "exit": "Source-only build, relocated static/shared package, child process and existing-app launcher examples from a clean external directory. Build a custom shell using public APIs only. Build the stock client against that same relocated interface.",
       "negative": "Use two compilers where admitted. Check loaded library closure, ABI mismatch, allocator pairing and mixed client versions. No dependency on a consumer checkout."
     },
     "20": {
@@ -217,7 +217,7 @@
         "11",
         "16"
       ],
-      "exit": "One portable output and one real Windows Installer package plus validated WinGet manifest for a restricted subset. Verify native identity and service through owner, including removal from another entry point. Prove discovery, validation and uninstall against that existing package in an isolated native environment.",
+      "exit": "One portable output and one real Windows Installer package plus validated WinGet manifest for a restricted subset. Verify native identity and service through owner, including removal from another entry point. Prove discovery, validation and uninstall against that existing package in an isolated native environment. CZ3: native owner services the tools.",
       "negative": "Native controls stay native. Reject an in-place scope change, overlapping ownership or an unqualified handover. Distribution tests need no public submission."
     },
     "23": {
@@ -229,7 +229,7 @@
         "16",
         "19"
       ],
-      "exit": "Read-only canary independent of the Windows implementation; collect target toolchain, loader, memory, time and disk budgets; run malformed and large corpora, fault models and concurrency.",
+      "exit": "Read-only canary independent of the Windows implementation; collect target toolchain, loader, memory, time and disk budgets; run malformed and large corpora, fault models and concurrency. Add a new reader without changing the host or a central OS switch.",
       "negative": "A build-only port is never promoted to executable support. Compare long paths, many tiny files, one huge file, repair and recovery distributions."
     },
     "24": {
@@ -243,7 +243,7 @@
         "21",
         "22"
       ],
-      "exit": "Neutral no-code application, embedded management host with independent self-setup, and a prebuilt native package. Third-party project trials use public SDK only; external pins stay external.",
+      "exit": "Neutral no-code application, embedded management host with independent self-setup, and a prebuilt native package. Third-party project trials use public SDK only; external pins stay external. CZ6: independence after builder removal.",
       "negative": "No new consumer semantics upstream. Fresh reviewer can reproduce using published instructions, with preserved user data after uninstall."
     },
     "25": {
@@ -263,7 +263,7 @@
       "needs": [
         "25"
       ],
-      "exit": "Exact artifacts, licenses, dependency and component inventory, reproducible unsigned stages, verified signatures and offline media. Rehearse upgrade, interrupted recovery, withdrawal and support response.",
+      "exit": "Exact artifacts, licenses, dependency and component inventory, reproducible unsigned stages, verified signatures and offline media. Rehearse upgrade, interrupted recovery, withdrawal and support response. CZ7: media across releases.",
       "negative": "A changed byte or provider closure invalidates affected evidence. Human usability and accessibility signoff on the exact candidate."
     },
     "27": {
@@ -1240,6 +1240,66 @@
       "work": "24",
       "obligation": "Patch or maintain a fork",
       "oracle": "An external author binds a stock kit, an overlay and a custom client, then applies a base update. Verify digest changes, conflict reporting, independently working recovery and no changes to final application bytes."
+    },
+    "V2-41": {
+      "work": "03",
+      "obligation": "CZ0: independent bootstrap",
+      "oracle": "Remove installed USK and its caches. Use documented pinned host inputs; record imports, licenses and exact outputs. Reject a build requiring an older installed builder, workstation path or runtime service."
+    },
+    "V2-42": {
+      "work": "10",
+      "obligation": "CZ1: no persistent installation",
+      "oracle": "From relocated read-only tools with no default home and an unrelated working directory, inspect and prepare a neutral product into explicit storage. Compare before/after state. Report missing required scratch, never silently register."
+    },
+    "V2-43": {
+      "work": "11",
+      "obligation": "CZ2: self-package through the ordinary author",
+      "oracle": "Compare two unsigned generations with independent file and inventory readback after discarding the original. Reject altered payload, stale sidecar and product-ID-dependent workarounds."
+    },
+    "V2-44": {
+      "work": "22",
+      "obligation": "CZ3: native owner services the tools",
+      "oracle": "Install, upgrade, restore a missing tool from independent media and remove through the native manager. Verify native state, exact bytes, foreign file and portable sibling. No duplicate owner."
+    },
+    "V2-45": {
+      "work": "16",
+      "obligation": "CZ4: ordinary per-user installation",
+      "oracle": "Use the same qualified USK writer and regular client for the tools and a neutral app. Verify each launches, repairs and removes without a special identity branch or development service."
+    },
+    "V2-46": {
+      "work": "17",
+      "obligation": "CZ5: self-maintenance under loss",
+      "oracle": "Hold a runtime open, interrupt handoff and publication separately, lose the installed frontend, then reenter independently. Compare durable operation, exact generations, no second writer and safe cleanup after leases."
+    },
+    "V2-47": {
+      "work": "24",
+      "obligation": "CZ6: independence after builder removal",
+      "oracle": "Remove the builder and its alias. Build two projects with different pinned SDKs, service a previously installed unrelated product and an unopened distribution, verify settings and other instances unchanged."
+    },
+    "V2-48": {
+      "work": "26",
+      "obligation": "CZ7: media across releases",
+      "oracle": "Use accepted old media or the declared first-release fixture. Verify supported migrations, fallback media after damage, refusal of unknown records, and continued repair or documented withdrawal after an offline restart."
+    },
+    "V2-49": {
+      "work": "05",
+      "obligation": "Oldest sufficient source and actual deployed minimum",
+      "oracle": "Build the same minimal role with the oldest claimed and modern toolchains. Inspect real imports and exercise the oldest target. Disallow drift via transitive dependencies. Include a syntax-compatible build with an unavailable runtime function."
+    },
+    "V2-50": {
+      "work": "19",
+      "obligation": "Outside consumer equals stock client",
+      "oracle": "Relocate an exported kit. Delete producer inputs and build directory. Compile stock and separately authored clients using only that prefix, compare outcomes and test refusal without a required header or library."
+    },
+    "V2-51": {
+      "work": "23",
+      "obligation": "New port without a private interface",
+      "oracle": "Develop an external observation adapter with its own build root. Consume the public vectors on dissimilar records. An incomplete result stays unknown. No edit of an existing OS switch or privilege increase."
+    },
+    "V2-52": {
+      "work": "06",
+      "obligation": "Role and destination across target projections",
+      "oracle": "One executable and one document; verify mode, identity and required metadata via independent native readback. Reject wrong modes and target alias collisions. An unrequested encoding constraint does not invalidate a structurally valid requested projection."
     }
   }
 }

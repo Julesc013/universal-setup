@@ -11,6 +11,9 @@ The 1.1 plan is retained for historical evidence. A source merge, candidate
 package or passing core build is not deployment qualification.
 
 - [Release train and next implementation slices](docs/roadmap.md)
+- [Customer zero, public ports and build decisions](spec/plan/customer-zero.md)
+- [Try the portable author and standalone C library](docs/architecture/customer_zero.md)
+- [Original portability investigation and measurements](docs/architecture/portability_blueprint.md)
 - [2.0 architecture and transition decisions](spec/plan/foundation.md)
 - [Worked authoring, distribution, UI and recovery journeys](spec/plan/delivery.md)
 - [Work graph, old-to-new mapping and independent test designs](spec/plan/roadmap.v2.json)
@@ -25,7 +28,7 @@ and its own installer are independent consumers.
 ## Durable Layout
 
 ```text
-include/    public `usk` kernel and `usu` utility/platform C ABI headers
+include/    exported `usk` headers and unexported `usu` proposals
 runtime/    setup kernel implementation, command service, diagnostics,
             platform adapters, base helpers
 apps/       optional CLI, TUI, daemon, and reference app shells

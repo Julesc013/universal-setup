@@ -20,7 +20,7 @@ This package is a proposed engineering baseline for Universal Setup: an embeddab
 2. Read [baseline and provenance](provenance/baseline.md) and [decisions and conflicts](provenance/reconciliation.md).
 3. Run `python spec/tools/specctl.py validate` from the extracted archive or repository root.
 4. Run `python spec/tools/specctl.py status`, then `python spec/tools/specctl.py roadmap`.
-5. Read the [delivery handbook](plan/delivery.md). Plan IDs do not grant execution. Use `next` and `context` only for compatible legacy templates.
+5. Read the [delivery handbook](plan/delivery.md) and [customer-zero and build decisions](plan/customer-zero.md). Plan IDs do not grant execution. Use `next` and `context` only for compatible legacy templates.
 
 The tools inspect specification data and create requested local outputs. They do not install software, call models, enqueue AIDE work, apply patches, authorize workers, or write protected Git references.
 

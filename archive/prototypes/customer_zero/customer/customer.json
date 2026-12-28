@@ -1,0 +1,38 @@
+{
+  "schema": "usk.authoring_project.v1",
+  "product_id": "org.example.usk.author-study",
+  "publisher_id": "org.example.lab",
+  "product_version": "0.0.1",
+  "allowed_scopes": [
+    "portable",
+    "machine"
+  ],
+  "components": [
+    {
+      "id": "tools",
+      "required": true,
+      "default_selected": true,
+      "requires": [],
+      "conflicts": [],
+      "variants": [
+        {
+          "target": "python3-host",
+          "files": [
+            {
+              "source": "setup-tools.pyz",
+              "path": "setup-tools.pyz"
+            },
+            {
+              "source": "LICENSE",
+              "path": "LICENSE"
+            },
+            {
+              "source": "customer.json",
+              "path": "customer.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

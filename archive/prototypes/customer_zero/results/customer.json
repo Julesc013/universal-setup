@@ -1,0 +1,68 @@
+{
+  "revision": "1d8a02c4fa0927ab398b1fc0e9c03b6004e0a50d",
+  "tool_size": 41999,
+  "tool_sha256": "c6cc197425cb197b5a9a53cc9daefa673d4601e04e961e856ea9e16988d82f12",
+  "identity": {
+    "LICENSE": "fb32a9968f4a0e33e1e2f367ebe81f0d1703fd38b2e473d9e300f4efd8292b53",
+    "customer.json": "17bc3f9c2cc97c83dde9d1d98fce1c95d2f102fc5ad0bab19876d19d44065bf3",
+    "setup-tools.pyz": "c6cc197425cb197b5a9a53cc9daefa673d4601e04e961e856ea9e16988d82f12"
+  },
+  "script_seed": {
+    "payload.zip": "b97fd1e5993f3fbfa656d2665cc0c889660b2ddca136d601691215848e933346",
+    "product.bundle.json": "f1c361b91d568521b85c7f5f7bc38c9cdca15bf1adc204fef5c0bde5e32f4365"
+  },
+  "relocated": {
+    "payload.zip": "b97fd1e5993f3fbfa656d2665cc0c889660b2ddca136d601691215848e933346",
+    "product.bundle.json": "f1c361b91d568521b85c7f5f7bc38c9cdca15bf1adc204fef5c0bde5e32f4365"
+  },
+  "second": {
+    "payload.zip": "b97fd1e5993f3fbfa656d2665cc0c889660b2ddca136d601691215848e933346",
+    "product.bundle.json": "f1c361b91d568521b85c7f5f7bc38c9cdca15bf1adc204fef5c0bde5e32f4365"
+  },
+  "selection": {
+    "final_bundle_sha256": "f1c361b91d568521b85c7f5f7bc38c9cdca15bf1adc204fef5c0bde5e32f4365",
+    "final_payload_sha256": "b97fd1e5993f3fbfa656d2665cc0c889660b2ddca136d601691215848e933346",
+    "requested_components": [],
+    "schema": "usk.bundle_selection_receipt.v1",
+    "selected_components": [
+      "tools"
+    ],
+    "source_bundle_sha256": "f1c361b91d568521b85c7f5f7bc38c9cdca15bf1adc204fef5c0bde5e32f4365",
+    "source_payload_sha256": "b97fd1e5993f3fbfa656d2665cc0c889660b2ddca136d601691215848e933346"
+  },
+  "python": "3.12.16",
+  "second_interpreter": [
+    "Python 3.13.5",
+    {
+      "payload.zip": "b97fd1e5993f3fbfa656d2665cc0c889660b2ddca136d601691215848e933346",
+      "product.bundle.json": "f1c361b91d568521b85c7f5f7bc38c9cdca15bf1adc204fef5c0bde5e32f4365"
+    }
+  ],
+  "unrelated_payload": "2cc2db95f4494291febb6761c24496eed5708223d371249f7ec543153dbedbe6",
+  "delegated": {
+    "owner": "Debian 'dpkg' package management program version 1.22.22 (amd64).",
+    "root": "private, disposable",
+    "observations": [
+      [
+        "install",
+        "0.0.1|install ok installed",
+        "exact self-package"
+      ],
+      [
+        "upgrade",
+        "0.0.2|install ok installed",
+        "exact self-package"
+      ],
+      [
+        "reinstall-after-loss",
+        "0.0.2|install ok installed",
+        "exact self-package"
+      ],
+      [
+        "remove",
+        "no installed record",
+        "foreign file and portable copy preserved"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+A separate optional component, served only when selected.

@@ -160,6 +160,18 @@
       ]
     },
     {
+      "id": "USK-S-CUSTOMER-ZERO",
+      "path": "plan/customer-zero.md",
+      "title": "Customer zero and the public build boundary",
+      "description": "Choose the smallest implementation, compose target kits, and service Universal Setup through the public contracts.",
+      "sha256": "8ef80f247d742e9510e8924a4a5efaa8f54779c3ab3378dec0cddd65679c14ae",
+      "depends_on": [
+        "USK-S-FOUNDATION",
+        "USK-S-DELIVERY",
+        "USK-S-SHELL-KITS"
+      ]
+    },
+    {
       "id": "USK-S-DELIVERY",
       "path": "plan/delivery.md",
       "title": "2.0 delivery and conformance handbook",
@@ -197,7 +209,7 @@
       "path": "plan/foundation.md",
       "title": "Universal Setup 2.0: product and architecture",
       "description": "Planning direction, portability, ownership, native presentation, reuse and transition gates.",
-      "sha256": "c2169189161c0a4786b1ac3c031c4c06c6f1c2068687ab8dbc05ae3cee84e078",
+      "sha256": "540a1fb4608d57ae511e9da24ce5126a50be184627c4596cf6b8917e3d2d8b37",
       "depends_on": [
         "USK-S-PORT",
         "USK-S-PRESENT",
@@ -514,7 +526,7 @@
       "path": "start-here.md",
       "title": "Start here: specification operating manual",
       "description": "Read, validate, adopt and resume the Universal Setup specification without relying on chat memory.",
-      "sha256": "7ca09a0af5342db3f742e5a41e51cd0efc5990552e2685249cd6b4299898a276",
+      "sha256": "302c859eb022de831af84de9baab29c15e57c662ec81d7b612c771f1494d6425",
       "depends_on": []
     },
     {

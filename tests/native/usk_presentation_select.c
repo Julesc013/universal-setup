@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: 2026 Jules C
  * SPDX-License-Identifier: MIT
  */
-#include "select.h"
+#include <usk_study/select.h>
 
 #define CHECK(expr) do { if (!(expr)) return __LINE__; } while (0)
 #define LENGTH(a) (sizeof(a) / sizeof((a)[0]))
