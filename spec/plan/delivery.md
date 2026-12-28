@@ -3,9 +3,9 @@ type: "Engineering Specification"
 title: "2.0 delivery and conformance handbook"
 description: "Worked product, publication and integration journeys, performance and evidence protocol."
 tags: ["universal-setup", "planning"]
-generated: {"by": "chatgpt/gpt-6-astra-pro", "at": "2026-12-28T01:12:45+11:00"}
+generated: {"by": "chatgpt/gpt-6-astra-pro", "at": "2026-12-28T14:13:20+11:00"}
 sources: [{"id": "CONVERSATION", "resource": "urn:usk:input:current-conversation-design", "title": "Owner direction, 28 December 2026: 2.0 planning and initial separation"}]
-usk_spec: {"profile": "usk-engineering/0.1.0-draft.1", "id": "USK-S-DELIVERY", "revision": "1", "status": "proposed", "authority": "engineering-intent-only-after-adoption", "owner": "universal-setup", "layer": "design", "depends_on": ["USK-S-FOUNDATION"]}
+usk_spec: {"profile": "usk-engineering/0.1.0-draft.1", "id": "USK-S-DELIVERY", "revision": "2", "status": "proposed", "authority": "engineering-intent-only-after-adoption", "owner": "universal-setup", "layer": "design", "depends_on": ["USK-S-FOUNDATION"]}
 ---
 
 # 2.0 delivery and conformance handbook
@@ -19,7 +19,7 @@ This is the operating design for the [2.0 architecture](foundation.md). Examples
 | Here is a finished MSI; list it in WinGet | Validate exact bytes, generate a reviewable manifest set and test report. | Repackaging, an extra uninstaller, or a USK service. |
 | Here is a folder; give me setup | Recipe + immutable inventory + requested native outputs + offline maintenance media. | Compiling the user's application again. |
 | Here is a portable app; keep it portable | Exact archive or folder with declared metadata and optional launcher. Offer managed enrollment separately. | Claiming the app's private data or creating permanent machine state by surprise. |
-| I need a different setup experience | Choose a stock preset, override approved slots or supply a client over one session. | Reimplementing the executor or adding another authority database. |
+| I need a different setup experience | Choose a [stock shell kit](shell-kits.md), override approved slots or supply a client over one session. | Reimplementing the executor or adding another authority database. |
 | I manage other software | Link the selected planner or client, or invoke the sidecar. Build independent setup for the host. | Host lifetime becoming a prerequisite for its own recovery. |
 | I build from source | Explicitly trusted recipe in an isolated build environment produces new inventoried artifacts. | Download-and-run during elevated setup. |
 
@@ -76,6 +76,8 @@ Resolve family, edition/channel, architecture, installed instance, principal, sc
 **Handover protocol.** Observe under the correct principals; verify expected identities and current versions. Resolve overlaps (service names, protocols, PATH, file associations, shortcuts, locks, data schema, repair sources). Reserve resources in order. Preflight compensation, independent media, consent and free space. If separate destinations work, stage and verify the new version before switching the active entry. Ask the prior owner to retire only its resources. If coexistence is impossible, require a verified export/restore plan and explicit downtime consent, or refuse. Keep a durable step record; reconcile external manager results and fresh state after disconnect or reboot. Only then retire obsolete reservations and backups. If compensation fails, say what remains installed, what data is safe, and what recovery is available. Never simulate an atomic transaction across independent managers.
 
 ## 4. One session, replaceable experience
+
+Use the [native kit decision](shell-kits.md) for editable sources, versioning, distribution choices, launch rules and conformance. The [study transcript](review-study.txt) is fixed sample copy for layout experiments, not a runtime schema or trusted record.
 
 Request inputs carry a schema, session, intended instance, actor context, expected revision, action ID, selected choices and idempotency key. The application service returns a revisioned immutable snapshot: current and proposed versions; available actions with refusal reasons; owner; scope; effects and losses; access and restart requirements; storage reservations; choices, constraints and disclosures; next suggested action; event cursor; terminal disposition and recovery options. Localized text decorates structured facts.
 

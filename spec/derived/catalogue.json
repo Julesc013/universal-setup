@@ -164,7 +164,7 @@
       "path": "plan/delivery.md",
       "title": "2.0 delivery and conformance handbook",
       "description": "Worked product, publication and integration journeys, performance and evidence protocol.",
-      "sha256": "84c9cd599a78410ba47e9aeeed3aa8aa46f12ca107e502dfd36bbc2976f99541",
+      "sha256": "a82b49927ae3cc320bd8e9baa46924b1a8f5cf71ec00afd32dc8e33b3dda5129",
       "depends_on": [
         "USK-S-FOUNDATION"
       ]
@@ -197,7 +197,7 @@
       "path": "plan/foundation.md",
       "title": "Universal Setup 2.0: product and architecture",
       "description": "Planning direction, portability, ownership, native presentation, reuse and transition gates.",
-      "sha256": "92dcae4c8c193349987646b5439ad7232b2b524454334fd7f96993b8fb1fc08d",
+      "sha256": "c2169189161c0a4786b1ac3c031c4c06c6f1c2068687ab8dbc05ae3cee84e078",
       "depends_on": [
         "USK-S-PORT",
         "USK-S-PRESENT",
@@ -221,7 +221,7 @@
       "path": "interfaces/native-shells.md",
       "title": "Native OEM+ shells, accessibility and appearance",
       "description": "Use platform controls and shared semantics while allowing bounded product branding.",
-      "sha256": "c5d9bef1a672656f74b0e33a5c817940ba42db0e8259e474ae674a371386386d",
+      "sha256": "16d8d0de64e15b5465062dfa36f391837ec36dcc21a4850226bc3b3508e17cb3",
       "depends_on": [
         "USK-S-PRESENT"
       ]
@@ -401,7 +401,7 @@
       "path": "interfaces/presentation.md",
       "title": "Setup application service and presentation model",
       "description": "One setup meaning behind native GUI, TUI, CLI and embedded maintenance.",
-      "sha256": "573953597f8946edf4b402c94a162c4559c4a3c628a44a73235991ea40fe6f77",
+      "sha256": "c0187d4f8c7fb9acda4f6985e5dfd51a5f3ee7ff1ec5d2962b6ffe45ac645267",
       "depends_on": [
         "USK-S-API",
         "USK-S-OPS"
@@ -495,6 +495,18 @@
       "depends_on": [
         "USK-S-API",
         "USK-S-AUTHOR"
+      ]
+    },
+    {
+      "id": "USK-S-SHELL-KITS",
+      "path": "plan/shell-kits.md",
+      "title": "Native shell kits and the builder boundary",
+      "description": "Share decisions, project into editable native resources, test fidelity and keep toolkit choice out of servicing.",
+      "sha256": "3f6251988dc8e528344064a3e528d02e129364ef54bba1c28cef0309295f96d1",
+      "depends_on": [
+        "USK-S-FOUNDATION",
+        "USK-S-GUI",
+        "USK-S-PRESENT"
       ]
     },
     {

@@ -2,7 +2,7 @@
   "schema": "usk.spec.integrity/1",
   "algorithm": "sha256",
   "self_excluded": "integrity.json",
-  "aggregate_sha256": "93ce892bb6f77237009d11b6ac4a6f1636361ab02645b664401439bc2fd3040f",
+  "aggregate_sha256": "7e38382d1b1c426e70b7164e46190b2049d8e0ba16d31a584e3e63a4d6db9d8a",
   "files": [
     {
       "path": ".gitattributes",
@@ -81,8 +81,8 @@
     },
     {
       "path": "derived/catalogue.json",
-      "bytes": 236275,
-      "sha256": "fde75cedf230b77d43c2526b225dbcfefa30982102cdcf1b008ccf2e9f75680a"
+      "bytes": 236741,
+      "sha256": "88dc8569d53167a2b6c2c5f55efba8c3bdfa2071f68b318450f62876d6bfeadb"
     },
     {
       "path": "derived/index.md",
@@ -157,7 +157,7 @@
     {
       "path": "index.md",
       "bytes": 1705,
-      "sha256": "2bbe2146e48f8640eec473d2f36eefd6758278efd5cde8357f2d2a7c4c07beac"
+      "sha256": "c2661df5c2a3720ddcfd646951dfa3d92f69dd5a12bd411084bd6134b6447a77"
     },
     {
       "path": "integration/AGENTS.md.txt",
@@ -226,8 +226,8 @@
     },
     {
       "path": "interfaces/native-shells.md",
-      "bytes": 5959,
-      "sha256": "c5d9bef1a672656f74b0e33a5c817940ba42db0e8259e474ae674a371386386d"
+      "bytes": 6362,
+      "sha256": "16d8d0de64e15b5465062dfa36f391837ec36dcc21a4850226bc3b3508e17cb3"
     },
     {
       "path": "interfaces/operations-api.md",
@@ -236,8 +236,8 @@
     },
     {
       "path": "interfaces/presentation.md",
-      "bytes": 5026,
-      "sha256": "573953597f8946edf4b402c94a162c4559c4a3c628a44a73235991ea40fe6f77"
+      "bytes": 5268,
+      "sha256": "c0187d4f8c7fb9acda4f6985e5dfd51a5f3ee7ff1ec5d2962b6ffe45ac645267"
     },
     {
       "path": "interfaces/protocol.md",
@@ -351,18 +351,18 @@
     },
     {
       "path": "plan/delivery.md",
-      "bytes": 18355,
-      "sha256": "84c9cd599a78410ba47e9aeeed3aa8aa46f12ca107e502dfd36bbc2976f99541"
+      "bytes": 18633,
+      "sha256": "a82b49927ae3cc320bd8e9baa46924b1a8f5cf71ec00afd32dc8e33b3dda5129"
     },
     {
       "path": "plan/foundation.md",
-      "bytes": 55161,
-      "sha256": "92dcae4c8c193349987646b5439ad7232b2b524454334fd7f96993b8fb1fc08d"
+      "bytes": 55576,
+      "sha256": "c2169189161c0a4786b1ac3c031c4c06c6f1c2068687ab8dbc05ae3cee84e078"
     },
     {
       "path": "plan/index.md",
-      "bytes": 662,
-      "sha256": "6ef32a295d861d7f5ed4b18bf3c33fc29905281f6e402e2f6aa48d6e1c83c1ad"
+      "bytes": 900,
+      "sha256": "b5959e880aea3ceb2777e90b1d978cd52e07e924889900cd9463bfffcad64e40"
     },
     {
       "path": "plan/open-decisions.json",
@@ -385,9 +385,19 @@
       "sha256": "bb5bc5093d80f7f845887c1b41800768c61057f1b72c09bde6e18a09bfd30d83"
     },
     {
+      "path": "plan/review-study.txt",
+      "bytes": 306,
+      "sha256": "0f2b6c46e28d550867e93481bbca6d78d020eff81dfe0f5c56c1e599005ac7a6"
+    },
+    {
       "path": "plan/roadmap.v2.json",
-      "bytes": 39363,
-      "sha256": "86cdfbbc83043d82735504911b921faed243cba7d95af575b77131f78f71c7e8"
+      "bytes": 42608,
+      "sha256": "5df5ec05932462a0ffd0aa9c8cd9e30781edcfa113f8a9b83a01d4f8d1d90688"
+    },
+    {
+      "path": "plan/shell-kits.md",
+      "bytes": 25391,
+      "sha256": "3f6251988dc8e528344064a3e528d02e129364ef54bba1c28cef0309295f96d1"
     },
     {
       "path": "plan/tasks/index.md",
@@ -782,12 +792,12 @@
     {
       "path": "tools/specctl.py",
       "bytes": 92046,
-      "sha256": "8582096e0c559f044e00c87733185ef7989c1d9cd1f872a1ae5921939009abed"
+      "sha256": "af1ff49e2d68adad579abd297aa14d0f29baea060dafeea5fc0299595826e995"
     },
     {
       "path": "tools/tests/test_specctl.py",
-      "bytes": 41387,
-      "sha256": "c7ffe016f741f5ef10c31d8c7e4a6f8f2e2ebc75200d89b76f620fc67f090085"
+      "bytes": 41457,
+      "sha256": "bc72a72c4ef039c8183f52ae41f501ab2f7ffecc6402ad645dd67e75dc1c83a6"
     },
     {
       "path": "tools/workbench.md",

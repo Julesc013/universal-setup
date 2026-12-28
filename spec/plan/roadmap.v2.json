@@ -78,12 +78,12 @@
     },
     "09": {
       "stage": "Preview A",
-      "title": "Profiles and presentation compiler",
+      "title": "Native shell kits and semantic bindings",
       "needs": [
         "08"
       ],
-      "exit": "Typed facts and questions, required disclosures, stable labels, approved media, deterministic overrides and fallback. Compile a reference layout and a developer variant. Compare adaptive and exact-era presets with absent toolkit and forced overrides.",
-      "negative": "Removing owner, warning, impact or required action cannot change the operation. Malformed cosmetic pack falls back. Missing required fact blocks."
+      "exit": "Bind stable questions, choices, disclosures and message arguments to independently authored native resources. Compare stock, edited and custom kits with hard constraints and soft variants. Explain rejected paths and missing dependencies. Generate bindings, not an obligatory widget tree.",
+      "negative": "Reject missing owner, warning, impact or required role. Optional branding falls back. No global style-to-OS mapping or load of an incompatible module. A renderer assertion is not authorization."
     },
     "10": {
       "stage": "Preview A",
@@ -92,7 +92,7 @@
         "08",
         "09"
       ],
-      "exit": "One independent payload produces identical planned actions in machine, human CLI, linear and two distinct layout prototypes. A second reader or port exercises the same fixture.",
+      "exit": "One independent payload produces equivalent proposed actions in machine, human CLI, linear and two distinct native layouts. Change a component, replan and compare stale-review refusal. An independently authored reader uses the same transcript.",
       "negative": "Preview has no executor. No terminal prompt or implicit acceptance in machine mode. Legacy canary is read-only."
     },
     "11": {
@@ -132,7 +132,7 @@
         "08",
         "13"
       ],
-      "exit": "Classify all five prior recovery paths as fixed with new evidence or explicitly excluded and unreachable. Demonstrate ordinary user provisioning without reserved lab infrastructure. Independent recovery works with broken UI and no original application.",
+      "exit": "Classify all five prior recovery paths as fixed with new evidence or explicitly excluded and unreachable. Demonstrate ordinary user provisioning without reserved lab infrastructure. Independent recovery works with broken UI and no original application. Preserve and separately investigate the registered-machine failure and five recovery step failures in run 52125136155; validate against receipts, not just wrapper messages.",
       "negative": "Exercise both traced and release configurations; old requests keep the original 120 s test. Distinguish client disconnect from terminal state. Scope exclusions never waive branch gates."
     },
     "15": {
@@ -206,7 +206,7 @@
         "16",
         "17"
       ],
-      "exit": "Native Win32 reference shell over the same session, keyboard and access keys, DPI, focus, announcements, localization, scaling, and recovery when the shell is missing.",
+      "exit": "Native Win32 reference shell over the same session, keyboard and access keys, DPI, focus, announcements, localization, scaling, and recovery when the shell is missing. Ship prebuilt and editable kit paths. Rebuild outside the IDE; change resources without editing generated output or the executor.",
       "negative": "Two style packs and one custom shell normalize to identical decisions. Human and assistive technology acceptance is separate from automation."
     },
     "22": {
@@ -299,7 +299,7 @@
       "needs": [
         "27"
       ],
-      "exit": "One named distro first, DEB or RPM, then separate distro and Flatpak profiles. GTK and Qt are independent adapters. Headless first.",
+      "exit": "One named distro first, DEB or RPM, then separate distro and Flatpak profiles. GTK and Qt are independent adapters. Headless first. Keep APT and pacman repository work, graphical sessions and optional clients separate.",
       "negative": "Check package database, user or system scope, desktop integration, sandbox data and native manager upgrades."
     },
     "31": {
@@ -337,7 +337,7 @@
         "27",
         "30"
       ],
-      "exit": "Round-trip existing documents, preserve unknown optional data, native previews, diff review and CI-equivalent builds. No designer project lock-in.",
+      "exit": "Round-trip existing documents, preserve unknown optional data, native previews, diff review and CI-equivalent builds. No designer project lock-in. Edit product inputs and launch native designers; no universal native form round-trip promise.",
       "negative": "At least two independent shell families and third-party authors demonstrate the builder without the designer first."
     },
     "35": {
@@ -1169,7 +1169,7 @@
     "V2-26": {
       "work": "09",
       "obligation": "Opt-in era and desktop",
-      "oracle": "Same plan under adaptive, exact Vista, 7 and custom rendering. Block an incompatible mandatory preset; no era preference changes target API level. Repeat Qt-only, GTK-only, both and neither."
+      "oracle": "Same plan under adaptive, exact Vista, 7 and custom rendering. Block an incompatible mandatory shell or variant; no era preference changes target API level. Repeat Qt-only, GTK-only, both and neither."
     },
     "V2-27": {
       "work": "11",
@@ -1200,6 +1200,46 @@
       "work": "35",
       "obligation": "Non-stream platform",
       "oracle": "Round-trip variable records and code pages under a declared native profile. Reject an unrepresentable record before emission. No unsupported target runtime claim."
+    },
+    "V2-33": {
+      "work": "09",
+      "obligation": "Separate compatibility and preference",
+      "oracle": "Require GTK and prefer compact. Remove a required disclosure from compact: return an explained eligible GTK alternative, or refuse if compact is required. A matching theme on Qt cannot satisfy GTK."
+    },
+    "V2-34": {
+      "work": "09",
+      "obligation": "Bounded semantic coverage",
+      "oracle": "Use a vocabulary longer than a host word. Reject missing final fact, duplicates, unordered IDs and unsupported mandatory fields. Exercise both small and wide data models."
+    },
+    "V2-35": {
+      "work": "10",
+      "obligation": "Presentation-only change versus new effect",
+      "oracle": "Change font, language and shell while reviewing. Retain plan identity, edits and focus; recheck disclosure access. Change destination or owner: invalidate stale review and obtain a new plan before effects."
+    },
+    "V2-36": {
+      "work": "11",
+      "obligation": "Build without a shell",
+      "oracle": "Start from a finished MSI and request only WinGet metadata. Check exact artifact identity, detection, scope and automation. No USK dependency, execution of supplied installer during generation or public submission."
+    },
+    "V2-37": {
+      "work": "21",
+      "obligation": "Lossless edit and upgrade",
+      "oracle": "In the supported designer change spacing and a local control. Regenerate twice with a new base. Preserve edits, reject missing required roles, explain conflicts and reproduce a clean command-line build."
+    },
+    "V2-38": {
+      "work": "21",
+      "obligation": "Usable under constraints",
+      "oracle": "Cross minimum geometry with enlarged text, translated and bidi content, screen reader, keyboard-only and live scale changes. Verify reachability, focus restoration and complete text after reflow; refuse an unusable mandatory route."
+    },
+    "V2-39": {
+      "work": "23",
+      "obligation": "Order without metadata duplication",
+      "oracle": "Compare full entry copy, offset pairs and in-place physical ordering. Preserve canonical output, rejection, input stability, deadlines and cancellation over shuffled, malformed and long-name archives. Record peak memory separately from elapsed time."
+    },
+    "V2-40": {
+      "work": "24",
+      "obligation": "Patch or maintain a fork",
+      "oracle": "An external author binds a stock kit, an overlay and a custom client, then applies a base update. Verify digest changes, conflict reporting, independently working recovery and no changes to final application bytes."
     }
   }
 }
